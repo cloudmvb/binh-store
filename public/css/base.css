@@ -1,0 +1,154 @@
+/**
+ * BASE CSS - BÌNH STORE
+ * Reset, typography Be Vietnam Pro chuẩn Google Fonts, quy chuẩn font-size & line-height
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300..900;1,300..900&display=swap');
+@import url('./tokens.css');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-body-md-size);
+  line-height: var(--font-body-md-lh);
+  color: var(--body);
+  background-color: var(--canvas);
+  overflow-x: hidden;
+  /* TUYỆT ĐỐI KHÔNG UPPERCASE TOÀN CỤC */
+  text-transform: none;
+}
+
+/* ==========================================================================
+   HEADING & DISPLAY TYPOGRAPHY
+   Tất cả Heading / Display: BẮT BUỘC UPPERCASE và LETTER-SPACING ÂM
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6,
+.display-xl, .display-lg, .display-md,
+.heading-lg, .heading-sm, .heading-xs {
+  font-family: var(--font-family-base);
+  color: var(--ink);
+  text-transform: uppercase;
+  margin-bottom: var(--space-16);
+}
+
+.display-xl {
+  font-size: var(--font-display-xl-size);
+  font-weight: var(--font-display-xl-weight);
+  line-height: var(--font-display-xl-lh);
+  letter-spacing: var(--font-display-xl-ls);
+}
+
+.display-lg {
+  font-size: var(--font-display-lg-size);
+  font-weight: var(--font-display-lg-weight);
+  line-height: var(--font-display-lg-lh);
+  letter-spacing: var(--font-display-lg-ls);
+}
+
+.display-md {
+  font-size: var(--font-display-md-size);
+  font-weight: var(--font-display-md-weight);
+  line-height: var(--font-display-md-lh);
+  letter-spacing: var(--font-display-md-ls);
+}
+
+.heading-lg {
+  font-size: var(--font-heading-lg-size);
+  font-weight: var(--font-heading-lg-weight);
+  line-height: var(--font-heading-lg-lh);
+  letter-spacing: var(--font-heading-lg-ls);
+}
+
+.heading-sm {
+  font-size: var(--font-heading-sm-size);
+  font-weight: var(--font-heading-sm-weight);
+  line-height: var(--font-heading-sm-lh);
+  letter-spacing: var(--font-heading-sm-ls);
+}
+
+.heading-xs {
+  font-size: var(--font-heading-xs-size);
+  font-weight: var(--font-heading-xs-weight);
+  line-height: var(--font-heading-xs-lh);
+  letter-spacing: var(--font-heading-xs-ls);
+}
+
+/* ==========================================================================
+   BODY TEXT & PARAGRAPHS
+   Tuyệt đối KHÔNG uppercase, line-height 1.71 - 1.73, màu #1A1A1A
+   ========================================================================== */
+
+p, .body-md {
+  font-size: var(--font-body-md-size);
+  line-height: var(--font-body-md-lh);
+  color: var(--body);
+  text-transform: none;
+  margin-bottom: var(--space-16);
+}
+
+.body-lg {
+  font-size: var(--font-body-lg-size);
+  line-height: var(--font-body-lg-lh);
+  color: var(--body);
+  text-transform: none;
+}
+
+.body-sm {
+  font-size: var(--font-body-sm-size);
+  line-height: var(--font-body-sm-lh);
+  color: var(--body);
+  text-transform: none;
+}
+
+.caption-xs {
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-lh);
+  letter-spacing: var(--font-caption-ls);
+  color: var(--muted);
+  text-transform: none;
+}
+
+/* ==========================================================================
+   LINKS, LISTS, IMAGES
+   ========================================================================== */
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+a:hover {
+  opacity: 0.7;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  /* Card & image cạnh sắc 0px */
+  border-radius: var(--radius-sharp);
+}
+
+hr {
+  border: none;
+  border-top: var(--border-hairline);
+  margin: var(--space-24) 0;
+}

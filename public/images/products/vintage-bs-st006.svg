@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 720" role="img" aria-labelledby="title desc">
+  <title id="title">Đàn Đại Dương Cầm Grand Piano Cơ Khí Chơi Nhạc Thật - phong cách vintage trên nền trắng</title><desc id="desc">Ảnh sản phẩm Đàn Đại Dương Cầm Grand Piano Cơ Khí Chơi Nhạc Thật trong khung trưng bày vintage màu trắng với họa tiết phụ phù hợp.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="15" flood-color="#655744" flood-opacity=".13"/></filter>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#f5f1e9"/></linearGradient>
+    <clipPath id="photo"><rect x="121" y="91" width="478" height="478" rx="4"/></clipPath>
+  </defs>
+  <rect width="720" height="720" fill="#faf9f6"/><path d="M32 0v720M688 0v720" stroke="#eee9df"/>
+  <rect x="50" y="35" width="620" height="650" rx="5" fill="url(#paper)" stroke="#e8dfd1"/>
+  <rect x="61" y="46" width="598" height="628" rx="3" fill="none" stroke="#c9b99e" stroke-width="1.3"/>
+  <g fill="#8b806f" opacity=".72"><circle cx="77" cy="61" r="2.5"/><circle cx="643" cy="61" r="2.5"/><circle cx="77" cy="659" r="2.5"/><circle cx="643" cy="659" r="2.5"/></g>
+  <text x="360" y="77" text-anchor="middle" font-family="Georgia,serif" font-size="12" letter-spacing="3" fill="#897a65">BÌNH STORE · OBJETS DE COLLECTION</text>
+  <rect x="105" y="75" width="510" height="510" rx="6" fill="#fff" filter="url(#shadow)"/>
+  <rect x="121" y="91" width="478" height="478" fill="#fff" stroke="#ede7dc"/>
+  <image x="121" y="91" width="478" height="478" preserveAspectRatio="xMidYMid meet" clip-path="url(#photo)" href="prod-1790227531660-50605789.png" xlink:href="prod-1790227531660-50605789.png"/>
+  <g transform="translate(93 180)" fill="none" stroke="#8b806f" stroke-width="2"><circle r="19"/><circle r="7"/><path d="M0-27v8m0 38v8m27-27h-8m-38 0h-8m27-27-5 6m27 27-6 5m0-38-6 6m-27 27-6 5"/></g><g transform="translate(626 478)" fill="none" stroke="#8b806f" stroke-width="2"><circle r="19"/><circle r="7"/><path d="M0-27v8m0 38v8m27-27h-8m-38 0h-8m27-27-5 6m27 27-6 5m0-38-6 6m-27 27-6 5"/></g>
+  <g fill="none" stroke="#bca98d" stroke-width="1.2" opacity=".72"><path d="M79 533c14-18 19-37 17-55m0 20c-10-7-16-6-22-3m22-5c8-9 16-10 22-8"/><path d="M637 151c-12 15-16 29-14 43m0-17c8 7 14 6 19 3m-19 4c-7 8-14 9-20 7"/></g>
+  <text x="360" y="615" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="#514638">Đàn Đại Dương Cầm Grand Piano Cơ Khí Chơi Nhạc Thật</text>
+  <path d="M246 635h75m78 0h75" stroke="#c7b89f"/><path d="m357 631 5 4-5 4-5-4z" fill="#b59d7a"/>
+  <text x="360" y="658" text-anchor="middle" font-family="Georgia,serif" font-size="10" letter-spacing="2.5" fill="#8f806c">ATELIER · BS-ST006</text>
+</svg>

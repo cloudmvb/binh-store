@@ -1,0 +1,729 @@
+/*
+ * HELPCENTER.CSS — BÌNH STORE
+ * Widget Help Center chuẩn theo Design System GRIMMS & 2 ảnh chụp thực tế
+ * Font: Be Vietnam Pro (Google Fonts)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #55B165;
+  /* xanh lá chính */
+  --accent: #F1973D;
+  /* cam accent */
+  --canvas: #FFFFFF;
+  /* nền trắng */
+  --surface-alt: #F7F5EA;
+  /* nền kem nhạt */
+  --ink: #000000;
+  /* đen tiêu đề */
+  --body: #1A1A1A;
+  /* xám đậm body */
+  --muted: #242422;
+  /* xám phụ */
+  --faint: #A7A7A7;
+  /* xám nhạt placeholder */
+  --hairline: #DEDEDE;
+  /* viền chính */
+  --hairline-soft: #F0F0F0;
+  /* viền phụ nhạt hơn */
+  --navy-link: #004899;
+  /* xanh navy cho link "View all" */
+  --whatsapp: #25D366;
+  /* xanh WhatsApp */
+}
+
+/* ════════════════════════════════════════════════════
+   1. FLOATING BUTTON (#hc-fab)
+   ════════════════════════════════════════════════════ */
+#hc-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 28px;
+  z-index: 9998;
+  width: 60px;
+  height: 60px;
+  border-radius: 9999px;
+  background: var(--primary);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms ease, background 200ms ease;
+  outline: none;
+  padding: 0;
+  box-shadow: 0 4px 16px rgba(85, 177, 101, 0.35);
+}
+
+#hc-fab:hover {
+  transform: scale(1.08);
+  background: #4aa658;
+}
+
+#hc-fab:active {
+  transform: scale(0.96);
+}
+
+/* SVG face icon bên trong nút */
+#hc-fab .hc-face {
+  width: 34px;
+  height: 34px;
+  display: block;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 2 mắt hình viên thuốc chớp mắt */
+#hc-fab .hc-eye {
+  transform-box: fill-box;
+  transform-origin: center center;
+  transition: transform 0.15s ease;
+}
+
+@keyframes hc-blink {
+  0% {
+    transform: scaleY(1);
+  }
+
+  30% {
+    transform: scaleY(0.08);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+
+  70% {
+    transform: scaleY(0.08);
+  }
+
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+#hc-fab:hover .hc-eye {
+  animation: hc-blink 500ms ease-in-out;
+}
+
+@keyframes hc-idle-blink {
+
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  95%,
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+
+#hc-fab:not(:hover) .hc-eye {
+  animation: hc-idle-blink 4.5s ease-in-out infinite;
+}
+
+/* Badge thông báo cam trên nút */
+#hc-fab .hc-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  line-height: 1;
+}
+
+/* ════════════════════════════════════════════════════
+   2. KHUNG WIDGET HELP CENTER (#hc-panel)
+   ════════════════════════════════════════════════════ */
+#hc-panel {
+  position: fixed;
+  bottom: 96px;
+  right: 28px;
+  z-index: 9997;
+  width: 380px;
+  height: 620px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 110px);
+  background: var(--surface-alt);
+  border-radius: 8px 8px 0px 0px;
+  border: 1px solid var(--hairline);
+  box-shadow: none;
+  /* Chuẩn GRIMMS: Không dùng box-shadow */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Be Vietnam Pro', sans-serif;
+
+  /* Hiệu ứng đóng / mở */
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+  transition: opacity 250ms ease, transform 250ms cubic-bezier(0.16, 1, 0.3, 1), width 300ms ease, height 300ms ease;
+}
+
+#hc-panel.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Chế độ mở rộng (Expanded) */
+#hc-panel.is-expanded {
+  width: 580px;
+  height: 720px;
+}
+
+/* ════════════════════════════════════════════════════
+   3. SCREEN 1: CATEGORIES (MÀN HÌNH CHÍNH)
+   ════════════════════════════════════════════════════ */
+.hc-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.hc-screen.is-hidden {
+  display: none !important;
+}
+
+/* Header Screen 1 */
+.hc-home-header {
+  padding: 16px 20px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-alt);
+  flex-shrink: 0;
+}
+
+.hc-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hc-brand-logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.hc-brand-text {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+.hc-icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  line-height: 1;
+  transition: opacity 150ms ease;
+}
+
+.hc-icon-btn:hover {
+  opacity: 0.6;
+}
+
+/* Lời chào */
+.hc-greeting {
+  padding: 4px 20px 16px;
+  background: var(--surface-alt);
+  flex-shrink: 0;
+}
+
+.hc-greeting-title {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+.hc-greeting-sub {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--body);
+  margin: 0;
+}
+
+/* Scroll body của Screen 1 */
+.hc-home-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px 20px;
+}
+
+.hc-home-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.hc-home-body::-webkit-scrollbar-thumb {
+  background: #D5D2C5;
+  border-radius: 4px;
+}
+
+/* Card trắng Contact us */
+.hc-contact-card {
+  background: var(--canvas);
+  border-radius: 12px;
+  border: none;
+  box-shadow: none;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.hc-contact-title {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 8px 0;
+}
+
+.hc-contact-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  margin: 0 0 14px 0;
+}
+
+.hc-whatsapp-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.hc-whatsapp-btn:hover {
+  transform: scale(1.05);
+  opacity: 0.92;
+}
+
+/* Card trắng Categories */
+.hc-categories-card {
+  background: var(--canvas);
+  border-radius: 12px;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+.hc-categories-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.hc-categories-title {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.hc-view-all-link {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--navy-link);
+  text-decoration: underline;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.hc-view-all-link:hover {
+  opacity: 0.8;
+}
+
+/* List 4 Categories item */
+.hc-category-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hc-category-item {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--hairline-soft);
+  cursor: pointer;
+  background: var(--canvas);
+  transition: background 150ms ease;
+  text-decoration: none;
+}
+
+.hc-category-item:last-child {
+  border-bottom: none;
+}
+
+.hc-category-item:hover {
+  background: var(--surface-alt);
+}
+
+.hc-cat-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 14px;
+}
+
+.hc-cat-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hc-cat-name {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--body);
+  margin: 0 0 2px 0;
+  line-height: 1.3;
+}
+
+.hc-cat-count {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--faint);
+  margin: 0;
+}
+
+.hc-cat-arrow {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 20px;
+  color: var(--faint);
+  line-height: 1;
+  margin-left: 10px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ════════════════════════════════════════════════════
+   4. SCREEN 2: DANH SÁCH CÂU HỎI THEO DANH MỤC
+   ════════════════════════════════════════════════════ */
+.hc-screen-header {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-alt);
+  flex-shrink: 0;
+}
+
+.hc-header-left {
+  display: flex;
+  align-items: center;
+}
+
+.hc-back-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: opacity 150ms ease;
+}
+
+.hc-back-btn:hover {
+  opacity: 0.6;
+}
+
+.hc-screen-title {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0 12px;
+}
+
+.hc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Thanh tìm kiếm */
+.hc-search-bar {
+  padding: 12px 20px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.hc-search-icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hc-search-input {
+  flex: 1;
+  margin-left: 12px;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--body);
+  padding: 0;
+}
+
+.hc-search-input::placeholder {
+  color: var(--faint);
+}
+
+/* Body danh sách câu hỏi */
+.hc-questions-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 20px;
+}
+
+.hc-questions-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.hc-questions-body::-webkit-scrollbar-thumb {
+  background: #D5D2C5;
+  border-radius: 4px;
+}
+
+.hc-questions-card {
+  background: var(--canvas);
+  border-radius: 12px;
+  border: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.hc-question-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hc-question-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--hairline-soft);
+  cursor: pointer;
+  background: var(--canvas);
+  transition: background 150ms ease;
+}
+
+.hc-question-item:last-child {
+  border-bottom: none;
+}
+
+.hc-question-item:hover {
+  background: var(--surface-alt);
+}
+
+.hc-question-text {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--body);
+  line-height: 1.5;
+  margin: 0;
+  flex: 1;
+}
+
+.hc-question-arrow {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 22px;
+  color: var(--faint);
+  line-height: 1;
+  margin-left: 16px;
+  flex-shrink: 0;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Empty state khi tìm kiếm không ra */
+.hc-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--faint);
+}
+
+.hc-empty-state p {
+  margin: 8px 0 0 0;
+  font-size: 14px;
+}
+
+/* ════════════════════════════════════════════════════
+   5. SCREEN 3: CHI TIẾT CÂU TRẢ LỜI
+   ════════════════════════════════════════════════════ */
+.hc-detail-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 20px;
+}
+
+.hc-detail-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.hc-detail-body::-webkit-scrollbar-thumb {
+  background: #D5D2C5;
+  border-radius: 4px;
+}
+
+.hc-detail-card {
+  background: var(--canvas);
+  border-radius: 12px;
+  border: none;
+  box-shadow: none;
+  padding: 24px;
+}
+
+.hc-detail-question-title {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  margin: 0 0 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.hc-detail-answer-content {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--body);
+  line-height: 1.7;
+}
+
+.hc-detail-answer-content h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 16px 0 8px 0;
+}
+
+.hc-detail-answer-content h4:first-child {
+  margin-top: 0;
+}
+
+.hc-detail-answer-content p {
+  margin: 0 0 10px 0;
+}
+
+.hc-detail-answer-content ul {
+  padding-left: 20px;
+  margin: 0 0 12px 0;
+}
+
+.hc-detail-answer-content li {
+  margin-bottom: 6px;
+}
+
+/* Footer liên hệ trong detail */
+.hc-detail-footer {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hc-detail-footer-text p {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 2px 0;
+}
+
+.hc-detail-footer-text span {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.hc-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  transition: opacity 150ms ease;
+}
+
+.hc-call-btn:hover {
+  opacity: 0.9;
+}

@@ -1,0 +1,285 @@
+/**
+ * SITE PRELOADER CSS - BÌNH STORE
+ * Màn hình che phủ toàn bộ website khi tải trang
+ * Tinh chỉnh: Nền trắng tinh khiết (Pure White), Logo nhỏ gọn thanh lịch
+ */
+
+/* Khóa cuộn trang khi đang trong trạng thái tiền tải */
+html.is-preloading,
+body.is-preloading {
+  overflow: hidden !important;
+  height: 100% !important;
+  touch-action: none !important;
+}
+
+/* Container màn hình phủ toàn trang - Nền trắng sạch sẽ */
+.site-preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 99999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff !important;
+  pointer-events: all;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.5s ease;
+  overflow: hidden;
+  --preloader-progress: 0%;
+}
+
+/* Trạng thái đã tải xong: mờ dần và mở khóa trang web */
+.site-preloader.is-done {
+  opacity: 0 !important;
+  transform: scale(1.02) !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* Hào quang nền cực kỳ nhẹ nhàng, giữ nền trắng tinh khiết */
+.preloader-ambient-aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 320px;
+  height: 320px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(85, 177, 101, 0.05) 0%, rgba(241, 151, 61, 0.03) 40%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(30px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Hộp nội dung trung tâm */
+.preloader-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+}
+
+/* Khung hiển thị Logo hai lớp - Thu nhỏ tinh gọn và sắc nét */
+.preloader-logo-stage {
+  position: relative;
+  width: 108px;
+  height: 72px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: preloaderFloat 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes preloaderFloat {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Lớp hình ảnh logo cơ sở */
+.preloader-logo-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 1. LỚP LOGO XÁM (Đơn sắc - Bản phác thảo) */
+.preloader-logo-gray {
+  filter: grayscale(100%) contrast(85%) opacity(0.3) brightness(0.92);
+  transition: opacity 0.3s ease;
+}
+
+/* 2. LỚP LOGO CÓ MÀU (Được kéo dần theo biến --preloader-progress từ 0% đến 100%) */
+.preloader-color-clip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 calc(100% - var(--preloader-progress, 0%)) 0 0);
+  -webkit-clip-path: inset(0 calc(100% - var(--preloader-progress, 0%)) 0 0);
+  will-change: clip-path;
+  transition: clip-path 0.08s linear;
+}
+
+.preloader-logo-color {
+  filter: drop-shadow(0 6px 14px rgba(0, 72, 153, 0.12));
+}
+
+/* Vệt sáng laser quét ngay tại mép phân cách màu và xám */
+.preloader-sweep-line {
+  position: absolute;
+  top: -6%;
+  bottom: -6%;
+  left: var(--preloader-progress, 0%);
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(241, 151, 61, 0.95) 25%,
+    rgba(85, 177, 101, 1) 50%,
+    rgba(0, 72, 153, 0.95) 75%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  box-shadow: 
+    0 0 8px 1px rgba(241, 151, 61, 0.8),
+    0 0 14px 2px rgba(85, 177, 101, 0.6),
+    0 0 20px 4px rgba(0, 72, 153, 0.4);
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+  will-change: left;
+}
+
+/* Ẩn vệt laser khi đạt 100% hoặc trước khi bắt đầu */
+.site-preloader[data-progress="0"] .preloader-sweep-line {
+  opacity: 0;
+}
+.site-preloader[data-progress="100"] .preloader-sweep-line {
+  opacity: 0;
+}
+
+/* Hiệu ứng bừng sáng tinh tế khi hoàn thành 100% */
+.site-preloader.is-completed .preloader-logo-stage {
+  animation: preloaderBloom 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes preloaderBloom {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.05);
+    filter: brightness(1.12) drop-shadow(0 0 14px rgba(85, 177, 101, 0.35));
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* Typography nhận diện thương hiệu thanh lịch */
+.preloader-brand-title {
+  font-family: var(--font-family-base, 'Be Vietnam Pro', sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+  color: #111827;
+  text-transform: uppercase;
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+.preloader-brand-sub {
+  font-family: var(--font-family-base, 'Be Vietnam Pro', sans-serif);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  color: #8c8c8c;
+  text-transform: uppercase;
+  margin: 0 0 18px 0;
+  line-height: 1.4;
+}
+
+/* Thanh tiến trình loading mảnh mai, tinh gọn */
+.preloader-progress-wrap {
+  width: 190px;
+  max-width: 100%;
+}
+
+.preloader-progress-track {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  background-color: #f0f0f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.preloader-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: var(--preloader-progress, 0%);
+  background: linear-gradient(90deg, #55B165 0%, #004899 50%, #F1973D 100%);
+  border-radius: 999px;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 8px rgba(85, 177, 101, 0.4);
+}
+
+/* Dòng trạng thái và phần trăm tiến độ */
+.preloader-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-family: var(--font-family-base, 'Be Vietnam Pro', sans-serif);
+  font-size: 11px;
+  color: #737373;
+  font-weight: 500;
+}
+
+.preloader-status-text {
+  letter-spacing: 0.2px;
+  color: #666666;
+}
+
+.preloader-percent {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: 0.4px;
+}
+
+/* Tối ưu màn hình thiết bị di động nhỏ */
+@media (max-width: 480px) {
+  .preloader-logo-stage {
+    width: 92px;
+    height: 62px;
+    margin-bottom: 14px;
+  }
+  .preloader-brand-title {
+    font-size: 14px;
+    letter-spacing: 2.2px;
+  }
+  .preloader-brand-sub {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    margin-bottom: 16px;
+  }
+  .preloader-progress-wrap {
+    width: 170px;
+  }
+}

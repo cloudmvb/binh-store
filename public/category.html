@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh Mục Đồ Chơi Lắp Ráp | Bình Store</title>
+  <link rel="icon" type="image/png" href="images/fav-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/search-overlay.css">
+  <link rel="stylesheet" href="css/preloader.css">
+  <script src="js/preloader.js"></script>
+</head>
+
+<body>
+
+  <!-- ==========================================
+       SITE PRELOADER (Màn hình chờ tải trang)
+       ========================================== -->
+  <div id="site-preloader" class="site-preloader" aria-hidden="true">
+    <div class="preloader-ambient-aura"></div>
+    <div class="preloader-card">
+      <div class="preloader-logo-stage">
+        <img src="images/logo.png" alt="Bình Store Logo Loading" class="preloader-logo-img preloader-logo-gray">
+        <div class="preloader-color-clip" id="preloader-color-clip">
+          <img src="images/logo.png" alt="Bình Store Logo Active" class="preloader-logo-img preloader-logo-color">
+        </div>
+        <div class="preloader-sweep-line" id="preloader-sweep-line"></div>
+      </div>
+      <h1 class="preloader-brand-title">BÌNH STORE</h1>
+      <p class="preloader-brand-sub">ĐỒ CHƠI MÔ HÌNH LẮP RÁP CHÍNH HÃNG</p>
+      <div class="preloader-progress-wrap">
+        <div class="preloader-progress-track">
+          <div class="preloader-progress-fill" id="preloader-progress-fill"></div>
+        </div>
+        <div class="preloader-status-row">
+          <span class="preloader-status-text" id="preloader-status-text">Đang chuẩn bị mô hình...</span>
+          <span class="preloader-percent" id="preloader-percent">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <img src="images/logo.png" alt="Bình Store Logo" class="site-logo-img">
+          <span class="logo-text">BÌNH STORE</span>
+        </a>
+
+        <!-- Menu Dieu Huong voi Mega Dropdown -->
+        <nav class="nav-menu" aria-label="Thanh dieu huong">
+          <a href="index.html" class="nav-link">Trang chủ</a>
+
+          <!-- Dropdown: Đồ chơi lắp ráp -->
+          <div class="has-dropdown">
+            <a href="category.html" class="nav-link" aria-haspopup="true">
+              Đồ chơi lắp ráp <span class="dropdown-chevron" aria-hidden="true"></span>
+            </a>
+            <div class="nav-dropdown-menu">
+              <div class="dropdown-grid">
+                <div>
+                  <div class="dropdown-col-title">Hiện có</div>
+                  <a href="category.html" class="dropdown-item dropdown-item--featured">Tất cả sản phẩm</a>
+                  <a href="category.html?category=lap-rap-co-ban" class="dropdown-item">Lắp ráp cơ bản</a>
+                </div>
+                <div>
+                  <div class="dropdown-col-title">Theo độ tuổi</div>
+                  <a href="category.html?category=lap-rap-co-ban" class="dropdown-item">Trẻ em 3-6 tuổi</a>
+                  <a href="category.html?category=mo-hinh-ky-thuat" class="dropdown-item">Trẻ em 7-12 tuổi</a>
+                  <a href="category.html?category=mo-hinh-suu-tam" class="dropdown-item">Người lớn &amp; Sưu tầm</a>
+                </div>
+                <div>
+                  <div class="dropdown-col-title">Phân loại</div>
+                  <a href="category.html?category=mo-hinh-kien-truc" class="dropdown-item">Mô hình kiến trúc</a>
+                  <a href="category.html?category=robot-stem" class="dropdown-item">Robot &amp; STEM</a>
+                  <a href="category.html?category=mo-hinh-suu-tam" class="dropdown-item">Mô hình sưu tầm</a>
+                </div>
+                <div>
+                  <div class="dropdown-col-title">Nổi bật</div>
+                  <a href="category.html?category=mo-hinh-ky-thuat" class="dropdown-item">Mô hình kỹ thuật</a>
+                  <a href="category.html" class="dropdown-item">Sản phẩm mới</a>
+                  <a href="category.html?sort=bestseller" class="dropdown-item">Bán chạy nhất</a>
+                </div>
+              </div>
+              <div class="dropdown-footer">
+                <a href="category.html" class="dropdown-footer-link">Xem tất cả sản phẩm &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dropdown: Mô hình -->
+          <div class="has-dropdown">
+            <a href="category.html?category=mo-hinh-ky-thuat" class="nav-link" aria-haspopup="true">
+              Mô hình <span class="dropdown-chevron" aria-hidden="true"></span>
+            </a>
+            <div class="nav-dropdown-menu dropdown-sm">
+              <div class="dropdown-col-title">Phân loại mô hình</div>
+              <a href="category.html?category=mo-hinh-ky-thuat" class="dropdown-item">Mô hình kỹ thuật cơ khí</a>
+              <a href="category.html?category=mo-hinh-kien-truc" class="dropdown-item">Kỳ quan kiến trúc</a>
+              <a href="category.html?category=mo-hinh-suu-tam" class="dropdown-item">Mô hình sưu tầm giới hạn</a>
+              <div class="dropdown-footer">
+                <a href="category.html?category=mo-hinh-ky-thuat" class="dropdown-footer-link">Xem tất cả &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <a href="category.html?category=phu-kien-lap-rap" class="nav-link">Phụ kiện</a>
+          <a href="about.html" class="nav-link">Về chúng tôi</a>
+          <a href="contact.html" class="nav-link">Liên hệ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="search-toggle-btn" class="action-btn" aria-label="Tìm kiếm">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <div id="header-auth-action">
+            <a href="login.html" class="action-btn" aria-label="Tài khoản">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </a>
+          </div>
+          <a href="cart.html" class="action-btn" aria-label="Giỏ hàng">
+            <svg viewBox="0 0 24 24">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span id="header-cart-badge" class="cart-badge" style="display: none;">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: var(--space-40) 0;">
+    <div class="container">
+      <div style="margin-bottom: var(--space-24);">
+        <h1 class="heading-lg" id="category-page-title">TẤT CẢ SẢN PHẨM LẮP RÁP</h1>
+        <p class="body-sm" id="category-page-subtitle">Khám phá toàn bộ mô hình kỹ thuật, lego kiến trúc, robot và bộ
+          xếp hình sáng tạo</p>
+      </div>
+
+      <div class="category-layout">
+        <!-- Sidebar Bộ Lọc -->
+        <aside class="filter-sidebar">
+          <div class="filter-group">
+            <h3 class="filter-title">PHÂN MỤC ĐỒ CHƠI</h3>
+            <label class="filter-checkbox-item">
+              <input type="radio" name="category_filter" value="all" checked> Tất cả phân mục
+            </label>
+            <label class="filter-checkbox-item">
+              <input type="radio" name="category_filter" value="lap-rap-co-ban"> Lắp Ráp Cơ Bản (3–6 tuổi)
+            </label>
+            <label class="filter-checkbox-item">
+              <input type="radio" name="category_filter" value="mo-hinh-ky-thuat"> Mô Hình Kỹ Thuật (7–12 tuổi)
+            </label>
+            <label class="filter-checkbox-item">
+              <input type="radio" name="category_filter" value="mo-hinh-kien-truc"> Mô Hình Kiến Trúc
+            </label>
+            <label class="filter-checkbox-item">
+              <input type="radio" name="category_filter" value="robot-stem"> Robot & STEM
+            </label>
+            <label class="filter-checkbox-item">
+              <input type="radio" name="category_filter" value="mo-hinh-suu-tam"> Mô Hình Sưu Tầm
+            </label>
+            <label class="filter-checkbox-item">
+              <input type="radio" name="category_filter" value="phu-kien-lap-rap"> Đồ Chơi Phụ Kiện
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">KHOẢNG GIÁ</h3>
+            <label class="filter-checkbox-item">
+              <input type="radio" name="price_filter" value="all" checked> Tất cả mức giá
+            </label>
+            <label class="filter-checkbox-item">
+              <input type="radio" name="price_filter" value="under_300"> Dưới 300.000 đ
+            </label>
+            <label class="filter-checkbox-item">
+              <input type="radio" name="price_filter" value="300_700"> Từ 300.000 đ – 700.000 đ
+            </label>
+            <label class="filter-checkbox-item">
+              <input type="radio" name="price_filter" value="700_1500"> Từ 700.000 đ – 1.500.000 đ
+            </label>
+            <label class="filter-checkbox-item">
+              <input type="radio" name="price_filter" value="over_1500"> Trên 1.500.000 đ
+            </label>
+          </div>
+
+          <button id="reset-filter-btn" class="btn btn-outline btn--wide" style="width: 100%; height: 44px; font-size: 12px;">ĐẶT
+            LẠI BỘ LỌC</button>
+        </aside>
+
+        <!-- Product Listing & Controls -->
+        <div>
+          <!-- Sort Toolbar -->
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-20); flex-wrap: wrap; gap: var(--space-12);">
+            <div id="product-count-display" style="font-size: 14px; font-weight: 600;">Đang tải danh sách...</div>
+            <div style="display: flex; align-items: center; gap: var(--space-8);">
+              <label for="sort-select" style="font-size: 13px; font-weight: 600; text-transform: uppercase;">Sắp xếp
+                theo:</label>
+              <select id="sort-select" class="form-select" style="height: 40px; width: 180px; font-size: 13px;">
+                <option value="newest">Mới nhất</option>
+                <option value="sold_desc">Bán chạy nhất</option>
+                <option value="price_asc">Giá tăng dần</option>
+                <option value="price_desc">Giá giảm dần</option>
+                <option value="rating_desc">Đánh giá cao nhất</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="grid-5-col" id="category-products-container" style="min-height: 400px;">
+            <!-- Render các sản phẩm -->
+          </div>
+
+          <!-- Pagination -->
+          <div id="pagination-controls"
+            style="display: flex; justify-content: center; gap: var(--space-8); margin-top: var(--space-40);">
+            <!-- Render nút phân trang -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 BÌNH STORE – Số 16, ngõ 2 Đình Quán. Hotline: 0336245664.</div>
+        <div>Thiết kế chuẩn Design System GRIMMS.</div>
+              <nav class="footer-language" aria-label="Language">
+          <span data-language-label>LANGUAGE</span>
+          <select data-language-select>
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+          </select>
+        </nav></div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      let currentCategory = urlParams.get('category') || 'all';
+      let currentSearch = urlParams.get('search') || '';
+      let currentPrice = 'all';
+      let currentSort = 'newest';
+      let currentPage = 1;
+
+      function updateHeaderTitle() {
+        const titleEl = document.getElementById('category-page-title');
+        const subEl = document.getElementById('category-page-subtitle');
+        if (!titleEl || !subEl) return;
+
+        const catNames = {
+          'lap-rap-co-ban': 'Lắp Ráp Cơ Bản',
+          'mo-hinh-ky-thuat': 'Mô Hình Kỹ Thuật',
+          'mo-hinh-kien-truc': 'Mô Hình Kiến Trúc',
+          'robot-stem': 'Robot & STEM',
+          'mo-hinh-suu-tam': 'Mô Hình Sưu Tầm',
+          'phu-kien-lap-rap': 'Phụ Kiện & Công Cụ Lắp Ráp'
+        };
+
+        if (currentSearch) {
+          titleEl.innerHTML = `KẾT QUẢ TÌM KIẾM: "${currentSearch}"`;
+          subEl.innerHTML = `Danh sách sản phẩm khớp với từ khóa tìm kiếm. <a href="category.html" style="color: #e53935; font-weight: 700; margin-left: 10px; text-decoration: underline;">[Xóa tìm kiếm / Xem tất cả]</a>`;
+        } else if (currentCategory && currentCategory !== 'all' && catNames[currentCategory]) {
+          titleEl.textContent = catNames[currentCategory].toUpperCase();
+          subEl.innerHTML = `Danh mục sản phẩm chính hãng tại Bình Store. <a href="category.html" style="color: var(--primary); font-weight: 600; margin-left: 10px;">[Xem tất cả]</a>`;
+        } else {
+          titleEl.textContent = 'TẤT CẢ SẢN PHẨM LẮP RÁP';
+          subEl.textContent = 'Khám phá toàn bộ mô hình kỹ thuật, lego kiến trúc, robot và bộ xếp hình sáng tạo';
+        }
+      }
+
+      // Đặt giá trị radio ban đầu nếu có category trên URL
+      const catRadios = document.querySelectorAll('input[name="category_filter"]');
+      catRadios.forEach(r => {
+        if (r.value === currentCategory) r.checked = true;
+        r.addEventListener('change', () => {
+          currentCategory = r.value;
+          currentSearch = '';
+          currentPage = 1;
+          fetchAndRender();
+        });
+      });
+
+      // Price filter
+      const priceRadios = document.querySelectorAll('input[name="price_filter"]');
+      priceRadios.forEach(r => {
+        r.addEventListener('change', () => {
+          currentPrice = r.value;
+          currentPage = 1;
+          fetchAndRender();
+        });
+      });
+
+      // Sort
+      const sortSelect = document.getElementById('sort-select');
+      sortSelect.addEventListener('change', () => {
+        currentSort = sortSelect.value;
+        currentPage = 1;
+        fetchAndRender();
+      });
+
+      // Reset
+      document.getElementById('reset-filter-btn').addEventListener('click', () => {
+        catRadios[0].checked = true;
+        priceRadios[0].checked = true;
+        sortSelect.value = 'newest';
+        currentCategory = 'all';
+        currentPrice = 'all';
+        currentSort = 'newest';
+        currentSearch = '';
+        currentPage = 1;
+        fetchAndRender();
+      });
+
+      async function fetchAndRender() {
+        updateHeaderTitle();
+        const container = document.getElementById('category-products-container');
+        const countDisplay = document.getElementById('product-count-display');
+        container.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 60px;">Đang tải danh sách mô hình...</div>';
+
+        const params = {
+          category: currentCategory,
+          sort: currentSort,
+          page: currentPage,
+          limit: 15,
+        };
+
+        if (currentSearch) params.search = currentSearch;
+
+        if (currentPrice === 'under_300') params.maxPrice = 300000;
+        if (currentPrice === '300_700') { params.minPrice = 300000; params.maxPrice = 700000; }
+        if (currentPrice === '700_1500') { params.minPrice = 700000; params.maxPrice = 1500000; }
+        if (currentPrice === 'over_1500') params.minPrice = 1500000;
+
+        try {
+          const res = await window.bsApi.getProducts(params);
+          if (res.success) {
+            countDisplay.textContent = `Tìm thấy ${res.total} sản phẩm`;
+            if (res.products.length === 0) {
+              container.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 60px; color: var(--muted);">Không có sản phẩm nào phù hợp với bộ lọc hiện tại.</div>';
+              document.getElementById('pagination-controls').innerHTML = '';
+              return;
+            }
+
+            container.innerHTML = res.products.map(p => window.bsUI.renderProductCard(p)).join('');
+            renderPagination(res.totalPages, res.currentPage);
+          }
+        } catch (e) {
+          container.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: red;">Lỗi tải sản phẩm. Vui lòng thử lại.</div>';
+        }
+      }
+
+      function renderPagination(totalPages, current) {
+        const pagContainer = document.getElementById('pagination-controls');
+        if (totalPages <= 1) {
+          pagContainer.innerHTML = '';
+          return;
+        }
+
+        let html = '';
+        for (let i = 1; i <= totalPages; i++) {
+          html += `
+            <button class="btn ${i === current ? 'btn-primary' : 'btn-outline'}" 
+                    style="width: 44px; height: 44px; padding: 0;" 
+                    onclick="changePage(${i})">${i}</button>
+          `;
+        }
+        pagContainer.innerHTML = html;
+      }
+
+      window.changePage = (p) => {
+        currentPage = p;
+        window.scrollTo({ top: 100, behavior: 'smooth' });
+        fetchAndRender();
+      };
+
+      fetchAndRender();
+    });
+  </script>
+  <script src="js/language-switch.js"></script>
+
+  <!-- Search Overlay -->
+  <script src="js/search-data.js"></script>
+  <script src="js/search-overlay.js"></script>
+</body>
+
+</html>

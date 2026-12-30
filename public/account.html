@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch Sử Đơn Hàng & Tài Khoản | Bình Store</title>
+  <link rel="icon" type="image/png" href="images/fav-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/search-overlay.css">
+</head>
+
+<body>
+
+
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <img src="images/logo.png" alt="Bình Store Logo" class="site-logo-img">
+          <span class="logo-text">BÌNH STORE</span>
+        </a>
+
+        <!-- Menu Dieu Huong voi Mega Dropdown -->
+        <nav class="nav-menu" aria-label="Thanh dieu huong">
+          <a href="index.html" class="nav-link">Trang chủ</a>
+
+          <!-- Dropdown: Đồ chơi lắp ráp -->
+          <div class="has-dropdown">
+            <a href="category.html" class="nav-link" aria-haspopup="true">
+              Đồ chơi lắp ráp <span class="dropdown-chevron" aria-hidden="true"></span>
+            </a>
+            <div class="nav-dropdown-menu">
+              <div class="dropdown-grid">
+                <div>
+                  <div class="dropdown-col-title">Hiện có</div>
+                  <a href="category.html" class="dropdown-item dropdown-item--featured">Tất cả sản phẩm</a>
+                  <a href="category.html?category=lap-rap-co-ban" class="dropdown-item">Lắp ráp cơ bản</a>
+                </div>
+                <div>
+                  <div class="dropdown-col-title">Theo độ tuổi</div>
+                  <a href="category.html?category=lap-rap-co-ban" class="dropdown-item">Trẻ em 3-6 tuổi</a>
+                  <a href="category.html?category=mo-hinh-ky-thuat" class="dropdown-item">Trẻ em 7-12 tuổi</a>
+                  <a href="category.html?category=mo-hinh-suu-tam" class="dropdown-item">Người lớn &amp; Sưu tầm</a>
+                </div>
+                <div>
+                  <div class="dropdown-col-title">Phân loại</div>
+                  <a href="category.html?category=mo-hinh-kien-truc" class="dropdown-item">Mô hình kiến trúc</a>
+                  <a href="category.html?category=robot-stem" class="dropdown-item">Robot &amp; STEM</a>
+                  <a href="category.html?category=mo-hinh-suu-tam" class="dropdown-item">Mô hình sưu tầm</a>
+                </div>
+                <div>
+                  <div class="dropdown-col-title">Nổi bật</div>
+                  <a href="category.html?category=mo-hinh-ky-thuat" class="dropdown-item">Mô hình kỹ thuật</a>
+                  <a href="category.html" class="dropdown-item">Sản phẩm mới</a>
+                  <a href="category.html?sort=bestseller" class="dropdown-item">Bán chạy nhất</a>
+                </div>
+              </div>
+              <div class="dropdown-footer">
+                <a href="category.html" class="dropdown-footer-link">Xem tất cả sản phẩm &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dropdown: Mô hình -->
+          <div class="has-dropdown">
+            <a href="category.html?category=mo-hinh-ky-thuat" class="nav-link" aria-haspopup="true">
+              Mô hình <span class="dropdown-chevron" aria-hidden="true"></span>
+            </a>
+            <div class="nav-dropdown-menu dropdown-sm">
+              <div class="dropdown-col-title">Phân loại mô hình</div>
+              <a href="category.html?category=mo-hinh-ky-thuat" class="dropdown-item">Mô hình kỹ thuật cơ khí</a>
+              <a href="category.html?category=mo-hinh-kien-truc" class="dropdown-item">Kỳ quan kiến trúc</a>
+              <a href="category.html?category=mo-hinh-suu-tam" class="dropdown-item">Mô hình sưu tầm giới hạn</a>
+              <div class="dropdown-footer">
+                <a href="category.html?category=mo-hinh-ky-thuat" class="dropdown-footer-link">Xem tất cả &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <a href="category.html?category=phu-kien-lap-rap" class="nav-link">Phụ kiện</a>
+          <a href="about.html" class="nav-link">Về chúng tôi</a>
+          <a href="contact.html" class="nav-link">Liên hệ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="search-toggle-btn" class="action-btn" aria-label="Tìm kiếm sản phẩm">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <div id="header-auth-action"></div>
+          <a href="cart.html" class="action-btn">
+            <svg viewBox="0 0 24 24">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span id="header-cart-badge" class="cart-badge" style="display: none;">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: var(--space-48) 0;">
+    <div class="container">
+      <h1 class="heading-lg" style="margin-bottom: var(--space-32);">HỒ SƠ & LỊCH SỬ ĐƠN HÀNG</h1>
+
+      <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-32);">
+        <!-- Tra cứu nhanh đơn hàng (cho cả khách vãng lai) -->
+        <div style="background: var(--surface-alt); border: var(--border-hairline); padding: var(--space-20);">
+          <h3 class="heading-xs" style="margin-bottom: var(--space-8);">TRA CỨU NHANH ĐƠN HÀNG</h3>
+          <div style="display: flex; gap: var(--space-12); max-width: 500px;">
+            <input type="text" id="lookup-code-input" class="form-input"
+              placeholder="Nhập mã đơn hàng (ví dụ: BS-20260923-1234)">
+            <button id="lookup-btn" class="btn btn-primary" style="height: 48px; padding: 0 20px;">TRA CỨU</button>
+          </div>
+          <div id="lookup-result-box" style="margin-top: var(--space-16); display: none;"></div>
+        </div>
+
+        <!-- Danh sách đơn hàng cá nhân -->
+        <div id="my-orders-section">
+          <h2 class="heading-sm" style="margin-bottom: var(--space-20);">CÁC ĐƠN HÀNG ĐÃ ĐẶT</h2>
+          <div id="orders-list-container" style="display: flex; flex-direction: column; gap: var(--space-16);">
+            <div style="padding: 40px; text-align: center; border: var(--border-hairline); background: var(--canvas);">
+              Đang tải danh sách đơn hàng của bạn...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 BÌNH STORE – Số 16, ngõ 2 Đình Quán. Hotline: 0336245664.</div>
+              <nav class="footer-language" aria-label="Language">
+          <span data-language-label>LANGUAGE</span>
+          <select data-language-select>
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+          </select>
+        </nav></div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/vouchers.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Kiểm tra trạng thái đăng nhập
+      if (window.bsAuth.isLoggedIn()) {
+        try {
+          const res = await window.bsApi.getMyOrders();
+          const container = document.getElementById('orders-list-container');
+          if (res.success && res.orders) {
+            if (res.orders.length === 0) {
+              container.innerHTML = '<div style="padding: 40px; text-align: center; border: var(--border-hairline); background: var(--canvas); color: var(--muted);">Bạn chưa có đơn hàng nào tại Bình Store.</div>';
+              return;
+            }
+            container.innerHTML = res.orders.map(order => renderOrderCard(order, true)).join('');
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      } else {
+        document.getElementById('orders-list-container').innerHTML = `
+          <div style="padding: 40px; text-align: center; border: var(--border-hairline); background: var(--canvas);">
+            <p style="margin-bottom: 16px;">Vui lòng đăng nhập để xem lịch sử đơn hàng của bạn.</p>
+            <a href="login.html" class="btn btn-primary">ĐĂNG NHẬP NGAY</a>
+          </div>
+        `;
+      }
+
+      // 2. Tra cứu đơn hàng bằng mã
+      document.getElementById('lookup-btn').addEventListener('click', async () => {
+        const code = document.getElementById('lookup-code-input').value.trim();
+        const resBox = document.getElementById('lookup-result-box');
+        if (!code) {
+          alert('Vui lòng nhập mã đơn hàng');
+          return;
+        }
+
+        resBox.style.display = 'block';
+        resBox.innerHTML = '<div style="padding: 12px;">Đang tìm kiếm...</div>';
+
+        try {
+          const res = await window.bsApi.lookupOrder(code);
+          if (res.success && res.order) {
+            resBox.innerHTML = renderOrderCard(res.order);
+          }
+        } catch (err) {
+          resBox.innerHTML = `<div style="padding: 16px; background: #ffebee; color: #c62828; border: 1px solid #ef9a9a;">${err.message || 'Không tìm thấy đơn hàng'}</div>`;
+        }
+      });
+
+      document.addEventListener('submit', async event => {
+        const form = event.target.closest('.order-review-form');
+        if (!form) return;
+        event.preventDefault();
+        const container = form.closest('.order-review-item');
+        const submitBtn = form.querySelector('[type="submit"]');
+        const errorBox = container.querySelector('.order-review-error');
+        submitBtn.disabled = true;
+        errorBox.textContent = '';
+
+        try {
+          const response = await window.bsApi.addOrderReview(form.dataset.orderId, {
+            productId: form.dataset.productId,
+            rating: Number(form.querySelector('[name="rating"]').value),
+            comment: form.querySelector('[name="comment"]').value.trim(),
+          });
+          container.innerHTML = renderSubmittedReview(response);
+        } catch (error) {
+          errorBox.textContent = error.message || 'Không thể gửi đánh giá. Vui lòng thử lại.';
+          submitBtn.disabled = false;
+        }
+      });
+
+      document.addEventListener('click', async event => {
+        const button = event.target.closest('[data-copy-voucher]');
+        if (!button) return;
+        const code = button.dataset.copyVoucher;
+        const status = button.closest('.order-review-reward').querySelector('.voucher-copy-status');
+        try {
+          if (!navigator.clipboard) throw new Error('Clipboard access is unavailable');
+          await navigator.clipboard.writeText(code);
+          status.textContent = document.documentElement.lang === 'en'
+            ? 'Voucher copied. Paste it at checkout.'
+            : 'Đã sao chép voucher. Hãy dán mã ở trang thanh toán.';
+        } catch (error) {
+          console.error('Không thể sao chép voucher:', error);
+          status.textContent = document.documentElement.lang === 'en'
+            ? `Could not copy automatically. Copy this code: ${code}`
+            : `Không thể tự sao chép. Hãy sao chép mã: ${code}`;
+        }
+      });
+    });
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[character]);
+    }
+
+    function renderSubmittedReview(response) {
+      const english = document.documentElement.lang === 'en';
+      const voucher = response.voucher;
+      return `
+        <div class="order-review-submitted">
+          <strong>${english ? 'Thank you for your review!' : 'Cảm ơn bạn đã đánh giá sản phẩm!'}</strong>
+          ${voucher ? `
+            <div class="order-review-reward">
+              <span>${english ? `You earned a random voucher: ${escapeHtml(voucher.labelEn)}` : `Bạn nhận được voucher ngẫu nhiên: ${escapeHtml(voucher.label)}`}</span>
+              <strong class="order-review-voucher-code">${escapeHtml(voucher.code)}</strong>
+              <button class="btn btn-outline" type="button" data-copy-voucher="${escapeHtml(voucher.code)}">${english ? 'COPY CODE' : 'SAO CHÉP MÃ'}</button>
+              <a class="btn btn-primary" href="checkout.html?voucher=${encodeURIComponent(voucher.code)}">${english ? 'USE VOUCHER' : 'DÙNG VOUCHER'}</a>
+              <span class="voucher-copy-status" aria-live="polite"></span>
+            </div>
+          ` : `<p>${english ? 'Ratings of 4 or 5 stars earn a random voucher.' : 'Đánh giá từ 4 hoặc 5 sao sẽ nhận được voucher ngẫu nhiên.'}</p>`}
+        </div>
+      `;
+    }
+
+    function renderOrderItemReview(order, item, index, canReview) {
+      if (!canReview) return '';
+      const english = document.documentElement.lang === 'en';
+      const review = item.review;
+      if (review) {
+        return `
+          <div class="order-review-item">
+            <div class="order-review-submitted">
+              <strong>${english ? 'Your review' : 'Đánh giá của bạn'} · ${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</strong>
+              <p>${escapeHtml(review.comment)}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      if (order.orderStatus !== 'delivered') {
+        return `
+          <div class="order-review-item order-review-locked">
+            ${english ? 'You can review this item after the order is delivered.' : 'Bạn có thể đánh giá sản phẩm sau khi đơn hàng được giao thành công.'}
+          </div>
+        `;
+      }
+
+      const orderId = escapeHtml(order._id);
+      const productId = escapeHtml(item.product);
+      const formId = `order-review-${orderId}-${productId}-${index}`;
+      return `
+        <div class="order-review-item">
+          <form class="order-review-form" data-order-id="${orderId}" data-product-id="${productId}">
+            <label for="${formId}-rating">${english ? 'Your rating' : 'Đánh giá của bạn'}</label>
+            <select id="${formId}-rating" class="form-input" name="rating" required>
+              <option value="5">${english ? '5 stars — Excellent' : '5 sao — Rất tốt'}</option>
+              <option value="4">${english ? '4 stars — Good' : '4 sao — Tốt'}</option>
+              <option value="3">${english ? '3 stars — Average' : '3 sao — Bình thường'}</option>
+              <option value="2">${english ? '2 stars — Poor' : '2 sao — Kém'}</option>
+              <option value="1">${english ? '1 star — Very poor' : '1 sao — Rất kém'}</option>
+            </select>
+            <label for="${formId}-comment">${english ? 'Share your experience' : 'Chia sẻ trải nghiệm của bạn'}</label>
+            <textarea id="${formId}-comment" class="form-input" name="comment" rows="3" maxlength="1000" required placeholder="${english ? 'What did you think of this product?' : 'Bạn cảm nhận thế nào về sản phẩm?'}"></textarea>
+            <button type="submit" class="btn btn-primary">${english ? 'SUBMIT REVIEW' : 'GỬI ĐÁNH GIÁ'}</button>
+            <p class="order-review-reward-note">${english ? 'Earn a random voucher with a 4- or 5-star review.' : 'Nhận voucher ngẫu nhiên khi đánh giá từ 4 sao trở lên.'}</p>
+            <div class="order-review-error" role="alert"></div>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderOrderCard(order, canReview = false) {
+      const dateLocale = document.documentElement.lang === 'en' ? 'en-US' : 'vi-VN';
+      const dateStr = new Date(order.createdAt).toLocaleDateString(dateLocale, {
+        year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+      });
+
+      const statusMap = {
+        pending: { text: 'Chờ xử lý', color: '#f57c00' },
+        confirmed: { text: 'Đã xác nhận', color: '#1976d2' },
+        shipping: { text: 'Đang giao hàng', color: '#0288d1' },
+        delivered: { text: 'Giao thành công', color: '#388e3c' },
+        cancelled: { text: 'Đã hủy', color: '#d32f2f' },
+      };
+
+      const st = statusMap[order.orderStatus] || { text: order.orderStatus, color: '#000' };
+
+      return `
+        <div style="background: var(--canvas); border: var(--border-hairline); padding: var(--space-20);">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: var(--border-hairline); padding-bottom: 12px; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <strong style="font-size: 16px; color: var(--ink);">MÃ ĐƠN: ${order.orderCode}</strong>
+              <div class="caption-xs" style="color: var(--muted);">Ngày đặt: ${dateStr}</div>
+            </div>
+            <div>
+              <span style="display: inline-block; padding: 4px 12px; border-radius: 9999px; background: ${st.color}; color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase;">
+                ${st.text}
+              </span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;">
+            ${(order.items || []).map((i, index) => `
+              <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                <span>${escapeHtml(i.name)} (×${i.quantity})</span>
+                <strong>${window.bsCart ? window.bsCart.formatVND(i.price * i.quantity) : `${(i.price * i.quantity).toLocaleString()} đ`}</strong>
+              </div>
+              ${renderOrderItemReview(order, i, index, canReview)}
+            `).join('')}
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; border-top: var(--border-hairline); padding-top: 12px; font-size: 15px;">
+            <span>Người nhận: <strong>${order.customerInfo.fullName}</strong> (${order.customerInfo.phone})</span>
+            <span style="font-size: 18px; font-weight: 700; color: var(--primary);">
+              Tổng: ${window.bsCart ? window.bsCart.formatVND(order.totalAmount) : `${order.totalAmount.toLocaleString()} đ`}
+            </span>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+  <script src="js/language-switch.js"></script>
+
+  <!-- Search Overlay -->
+  <script src="js/search-data.js"></script>
+  <script src="js/search-overlay.js"></script>
+</body>
+
+</html>

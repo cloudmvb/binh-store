@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh Toán Đơn Hàng | Bình Store</title>
+  <link rel="icon" type="image/png" href="images/fav-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    /* ===== QR Payment Modal ===== */
+    #qr-payment-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(10,10,10,0.75);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #qr-payment-modal.open {
+      display: flex;
+      animation: modalFadeIn 0.3s ease;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.93); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .qr-modal-box {
+      background: var(--canvas, #fff);
+      border: 2px solid var(--primary, #2563eb);
+      border-radius: 4px;
+      width: 100%;
+      max-width: 500px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      padding: 32px 28px 28px;
+      text-align: center;
+      position: relative;
+    }
+    .qr-modal-close {
+      position: absolute;
+      top: 10px; right: 10px;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      background: var(--surface-alt, #f5f5f5);
+      border: 1px solid var(--hairline, #ddd);
+      border-radius: 50%;
+      font-size: 21px;
+      cursor: pointer;
+      color: var(--muted, #888);
+      line-height: 1;
+      transition: color .2s, background .2s, border-color .2s;
+    }
+    .qr-modal-close:hover {
+      color: var(--ink, #111);
+      background: var(--canvas, #fff);
+      border-color: var(--primary, #2563eb);
+    }
+    .qr-modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    #payment-cancel-note {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid #f5a623;
+      background: #fff8e7;
+      color: #7a5a00;
+      font-size: 13px;
+    }
+    .qr-modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary, #2563eb);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+    .qr-tabs {
+      display: flex;
+      border: 1px solid var(--border-color, #ddd);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 18px 0 20px;
+    }
+    .qr-tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: var(--surface-alt, #f5f5f5);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      letter-spacing: .05em;
+    }
+    .qr-tab-btn.active {
+      background: var(--primary, #2563eb);
+      color: #fff;
+    }
+    .qr-tab-panel { display: none; }
+    .qr-tab-panel.active { display: block; }
+    .qr-code-wrap {
+      background: linear-gradient(135deg, #eef6ff, #f0fdf4);
+      border: 1px solid var(--border-color, #ddd);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .qr-code-wrap img {
+      width: min(100%, 280px);
+      height: auto;
+      max-height: 380px;
+      object-fit: contain;
+      border: 3px solid #fff;
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.12);
+    }
+    .bank-info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+    .bank-info-table tr td:first-child {
+      color: var(--muted, #888);
+      padding: 7px 0;
+      width: 44%;
+    }
+    .bank-info-table tr td:last-child {
+      font-weight: 700;
+      color: var(--ink, #111);
+    }
+    .highlight-val {
+      color: var(--primary, #2563eb) !important;
+      font-size: 15px;
+    }
+    .copy-btn {
+      background: none;
+      border: 1px solid var(--primary, #2563eb);
+      color: var(--primary, #2563eb);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-left: 6px;
+      vertical-align: middle;
+      transition: background .15s;
+    }
+    .copy-btn:hover { background: var(--primary, #2563eb); color: #fff; }
+    .qr-note-box {
+      background: #fff8e7;
+      border-left: 3px solid #f5a623;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #7a5a00;
+      border-radius: 0 4px 4px 0;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+    .qr-confirm-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      background: var(--primary, #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    .qr-confirm-btn:hover { opacity: .88; }
+    .qr-cancel-home-btn {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--canvas, #fff);
+      color: var(--muted, #666);
+      border: 1px solid var(--hairline, #d8ded9);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color .2s, background .2s, border-color .2s;
+    }
+    .qr-cancel-home-btn:hover {
+      color: #a33;
+      background: #fff8f8;
+      border-color: #d88;
+    }
+    .ewallet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .ewallet-card {
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 12px 8px;
+      cursor: pointer;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      transition: border-color .2s, box-shadow .2s;
+      background: var(--surface-alt, #f5f5f5);
+    }
+    .ewallet-card:hover, .ewallet-card.selected {
+      border-color: var(--primary, #2563eb);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+      background: #eef6ff;
+    }
+    .ewallet-card .ew-icon { display: block; margin: 0 auto 6px; width: 44px; height: 44px; object-fit: contain; border-radius: 10px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+    .ewallet-card .ew-name { font-size: 11px; }
+    .ewallet-qr-display { display: none; }
+    .ewallet-qr-display.show { display: block; }
+  </style>
+</head>
+<body>
+
+
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <img src="images/logo.png" alt="Bình Store Logo" class="site-logo-img">
+          <span class="logo-text">BÌNH STORE</span>
+        </a>
+        <div style="font-weight: 700; color: var(--primary); font-size: 14px; text-transform: uppercase;">
+          🔒 THANH TOÁN AN TOÀN
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: var(--space-48) 0;">
+    <div class="container">
+      <h1 class="heading-lg" style="margin-bottom: var(--space-32);">THÔNG TIN ĐẶT HÀNG & THANH TOÁN</h1>
+
+      <div id="checkout-form-container">
+        <div class="checkout-grid">
+          <!-- Cột trái: Form thông tin giao hàng & phương thức thanh toán -->
+          <div>
+            <form id="checkout-order-form">
+              <h2 class="heading-sm" style="margin-bottom: var(--space-20);">1. ĐỊA CHỈ NHẬN HÀNG</h2>
+
+              <div class="form-group">
+                <label for="fullName" class="form-label">Họ và tên người nhận (*)</label>
+                <input type="text" id="fullName" class="form-input" placeholder="Ví dụ: Nguyễn Văn An" required>
+                <span class="form-error" id="error-fullName"></span>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16);">
+                <div class="form-group">
+                  <label for="phone" class="form-label">Số điện thoại 10 số (*)</label>
+                  <input type="tel" id="phone" class="form-input" placeholder="Ví dụ: 0336245664" required maxlength="10">
+                  <span class="form-error" id="error-phone"></span>
+                </div>
+                <div class="form-group">
+                  <label for="email" class="form-label">Địa chỉ Email (*)</label>
+                  <input type="email" id="email" class="form-input" placeholder="Ví dụ: maibinh@gmail.com" required>
+                  <span class="form-error" id="error-email"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="address" class="form-label">Địa chỉ nhận hàng chi tiết (*)</label>
+                <input type="text" id="address" class="form-input" placeholder="Số nhà, tên đường, ngõ xóm, phường/xã, quận/huyện..." required>
+                <span class="form-error" id="error-address"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="note" class="form-label">Ghi chú giao hàng (Tùy chọn)</label>
+                <textarea id="note" class="form-textarea" placeholder="Ghi chú thêm về giờ nhận hàng hoặc chỉ dẫn giao hàng..."></textarea>
+              </div>
+
+              <h2 class="heading-sm" style="margin: var(--space-32) 0 var(--space-16);">2. PHƯƠNG THỨC THANH TOÁN</h2>
+              <div style="display: flex; flex-direction: column; gap: var(--space-12); margin-bottom: var(--space-32);">
+                <label style="display: flex; align-items: center; gap: var(--space-12); padding: var(--space-16); border: var(--border-hairline); cursor: pointer; background: var(--canvas);">
+                  <input type="radio" name="paymentMethod" value="COD" checked>
+                  <div>
+                    <strong style="color: var(--ink);">Thanh toán khi nhận hàng (COD)</strong>
+                    <div class="caption-xs" style="color: var(--muted);">Thanh toán bằng tiền mặt khi shipper giao tận nhà</div>
+                  </div>
+                </label>
+
+                <label style="display: flex; align-items: center; gap: var(--space-12); padding: var(--space-16); border: var(--border-hairline); cursor: pointer; background: var(--canvas);">
+                  <input type="radio" name="paymentMethod" value="BankTransfer">
+                  <div>
+                    <strong style="color: var(--ink);">Chuyển khoản ngân hàng (QR Code 24/7)</strong>
+                    <div class="caption-xs" style="color: var(--muted);">Chuyển khoản qua số tài khoản cửa hàng Bình Store</div>
+                  </div>
+                </label>
+
+                <label style="display: flex; align-items: center; gap: var(--space-12); padding: var(--space-16); border: var(--border-hairline); cursor: pointer; background: var(--canvas);">
+                  <input type="radio" name="paymentMethod" value="EWallet">
+                  <div>
+                    <strong style="color: var(--ink);">Ví điện tử (Momo / ZaloPay / VNPay)</strong>
+                    <div class="caption-xs" style="color: var(--muted);">Quét mã ví điện tử nhanh chóng, tiện lợi</div>
+                  </div>
+                </label>
+              </div>
+
+              <button type="submit" id="submit-order-btn" class="btn btn-primary btn--wide" style="width: 100%;">
+                XÁC NHẬN ĐẶT HÀNG NGAY
+              </button>
+              <p id="payment-cancel-note" role="status"></p>
+            </form>
+          </div>
+
+          <!-- Cột phải: Xem lại giỏ hàng & Nhập Voucher -->
+          <div>
+            <div class="cart-summary-box" style="position: sticky; top: 100px;">
+              <h3 class="heading-xs" style="border-bottom: var(--border-hairline); padding-bottom: var(--space-12);">ĐƠN HÀNG CỦA BẠN</h3>
+              
+              <div id="checkout-items-list" style="display: flex; flex-direction: column; gap: var(--space-12); max-height: 300px; overflow-y: auto;">
+                <!-- Render các items -->
+              </div>
+
+              <!-- Khối Nhập Mã Voucher Giảm Giá (Từ Trò Chơi Xếp Hình / Mã Quà Tặng) -->
+              <div style="margin-top: var(--space-16); border-top: var(--border-hairline); padding-top: var(--space-16);">
+                <label for="voucher-code-input" class="caption-xs" style="font-weight: 700; color: var(--ink); margin-bottom: 6px; display: block;">MÃ VOUCHER GIẢM GIÁ (NHẬN TỪ TRÒ CHƠI XẾP HÌNH):</label>
+                <div style="display: flex; gap: 8px;">
+                  <input type="text" id="voucher-code-input" class="form-input" placeholder="Ví dụ: BINHSTORE10, QUATANG50K..." style="height: 38px; font-size: 13px; text-transform: uppercase;" title="Nhập mã voucher giảm giá">
+                  <button type="button" id="apply-voucher-btn" class="btn btn-outline" style="height: 38px; padding: 0 14px; white-space: nowrap; font-size: 12px; background: var(--surface-alt);">ÁP DỤNG</button>
+                </div>
+                <div id="voucher-msg" style="font-size: 12px; margin-top: 6px; font-weight: 500;"></div>
+              </div>
+
+              <div class="cart-summary-row" style="margin-top: var(--space-16); border-top: var(--border-hairline); padding-top: var(--space-16);">
+                <span>Tạm tính:</span>
+                <span id="checkout-subtotal">0 đ</span>
+              </div>
+
+              <div id="voucher-discount-row" class="cart-summary-row" style="display: none; color: var(--primary); font-weight: 600;">
+                <span>Giảm giá (Voucher):</span>
+                <span id="checkout-discount-val">-0 đ</span>
+              </div>
+
+              <div class="cart-summary-row">
+                <span>Vận chuyển:</span>
+                <span style="color: var(--primary); font-weight: 600;">Miễn phí</span>
+              </div>
+
+              <div class="cart-summary-row total">
+                <span>TỔNG CỘNG:</span>
+                <span id="checkout-grand-total">0 đ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trạng thái Đặt Hàng Thành Công -->
+      <div id="checkout-success-view" style="display: none; text-align: center; padding: 60px 20px; background: var(--surface-alt); border: 2px solid var(--primary); max-width: 650px; margin: 0 auto;">
+        <div style="width: 64px; height: 64px; background: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto var(--space-20);">✓</div>
+        <h2 class="heading-md" style="color: var(--primary);">ĐẶT HÀNG THÀNH CÔNG!</h2>
+        <p class="body-md">Cảm ơn bạn đã lựa chọn đồ chơi mô hình lắp ráp tại <strong>Bình Store</strong>.</p>
+        <div style="background: var(--canvas); border: var(--border-hairline); padding: var(--space-16); margin: var(--space-20) 0; font-size: 18px; font-weight: 700;">
+          MÃ ĐƠN HÀNG: <span id="success-order-code" style="color: var(--accent);">BS-20260923-0000</span>
+        </div>
+        <p id="success-payment-note" class="caption-xs" style="display: none; color: var(--muted); margin-bottom: var(--space-16);">
+          Đơn hàng đã được tạo và đang chờ Bình Store kiểm tra, xác nhận giao dịch.
+        </p>
+        <p class="caption-xs" style="color: var(--muted); margin-bottom: var(--space-24);">Chúng tôi đã gửi thông tin xác nhận đến email của bạn. Bình Store sẽ liên hệ xác nhận đơn hàng qua hotline 0336245664 sớm nhất.</p>
+        <div style="display: flex; gap: var(--space-16); justify-content: center;">
+          <a href="index.html" class="btn btn-primary">VỀ TRANG CHỦ</a>
+          <a href="category.html" class="btn btn-outline">TIẾP TỤC MUA SẮM</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== QR Payment Modal ===== -->
+    <div id="qr-payment-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+      <div class="qr-modal-box">
+        <button class="qr-modal-close" id="qr-modal-close-btn" type="button" aria-label="Đóng cửa sổ thanh toán" title="Đóng cửa sổ thanh toán">×</button>
+
+        <div class="qr-modal-badge">&#x1F512; THANH TOÁN AN TOÀN</div>
+        <h2 id="qr-modal-title" style="font-size:18px; font-weight:800; margin-bottom:4px;">XÁC NHẬN THANH TOÁN</h2>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:0;">Đơn hàng: <strong id="qr-order-code" style="color:var(--accent);"></strong></p>
+        <p style="font-size:15px; font-weight:800; margin:8px 0 0;">Tổng tiền: <span id="qr-total-amount" style="color:var(--primary);"></span></p>
+
+        <!-- Tabs: Bank | EWallet -->
+        <div class="qr-tabs" id="qr-tabs-container">
+          <button class="qr-tab-btn active" data-tab="bank" id="tab-bank">&#x1F3E6; NGÂN HÀNG</button>
+          <button class="qr-tab-btn" data-tab="ewallet" id="tab-ewallet">&#x1F4F1; VÍ ĐIỆN TỬ</button>
+        </div>
+
+        <!-- Tab: Bank Transfer -->
+        <div class="qr-tab-panel active" id="panel-bank">
+          <div class="qr-code-wrap">
+            <img id="bank-qr-img" src="images/payment-bank-qr.png" alt="QR chuyển khoản MB Bank">
+            <span style="font-size:11px; color:var(--muted); font-weight:600;">Quét mã MB Bank, nhập đúng số tiền và nội dung chuyển khoản bên dưới.</span>
+          </div>
+          <table class="bank-info-table">
+            <tr>
+              <td>Ngân hàng:</td>
+              <td>MB Bank (Quân Đội)</td>
+            </tr>
+            <tr>
+              <td>Số tài khoản:</td>
+              <td class="highlight-val">414042006<button class="copy-btn" data-copy="414042006">Sao chép</button></td>
+            </tr>
+            <tr>
+              <td>Chủ tài khoản:</td>
+              <td>MAI VAN BINH</td>
+            </tr>
+            <tr>
+              <td>Số tiền:</td>
+              <td class="highlight-val" id="bank-amount-cell"></td>
+            </tr>
+            <tr>
+              <td>Nội dung CK:</td>
+              <td><span id="bank-transfer-content" class="highlight-val"></span><button class="copy-btn" id="copy-transfer-content">Sao chép</button></td>
+            </tr>
+          </table>
+          <div class="qr-note-box">
+            ⚠️ Vui lòng ghi đúng nội dung chuyển khoản <strong id="bank-note-code"></strong>. Đơn hàng sẽ chờ Bình Store đối soát giao dịch.
+          </div>
+        </div>
+
+        <!-- Tab: E-Wallet -->
+        <div class="qr-tab-panel" id="panel-ewallet">
+          <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Chọn ví điện tử và quét mã QR để thanh toán:</p>
+          <div class="ewallet-grid">
+            <div class="ewallet-card selected" data-wallet="momo" id="ew-momo">
+              <img class="ew-icon" src="images/wallet-momo.svg" alt="MoMo">
+              <span class="ew-name" style="color:#ae2070; font-weight:800;">MoMo</span>
+            </div>
+            <div class="ewallet-card" data-wallet="zalopay" id="ew-zalopay">
+              <img class="ew-icon" src="images/wallet-zalopay.svg" alt="ZaloPay">
+              <span class="ew-name" style="color:#0068ff; font-weight:800;">ZaloPay</span>
+            </div>
+            <div class="ewallet-card" data-wallet="vnpay" id="ew-vnpay">
+              <img class="ew-icon" src="images/wallet-vnpay.svg" alt="VNPay">
+              <span class="ew-name" style="color:#e31837; font-weight:800;">VNPay</span>
+            </div>
+          </div>
+          <div class="qr-code-wrap">
+            <img id="ewallet-qr-img" src="" alt="QR Ví điện tử">
+            <span id="ewallet-wallet-name" style="font-size:13px; font-weight:700; color:var(--ink);"></span>
+            <span style="font-size:11px; color:var(--muted);">Nhập đúng số tiền và nội dung chuyển khoản theo thông tin đơn hàng.</span>
+          </div>
+          <div class="qr-note-box">
+            📌 Nội dung chuyển khoản: <strong id="ewallet-note-code"></strong>. Đơn hàng sẽ chờ Bình Store đối soát giao dịch.
+          </div>
+        </div>
+
+        <div class="qr-modal-actions">
+          <button class="qr-confirm-btn" id="qr-done-btn">✅ TÔI ĐÃ CHUYỂN KHOẢN</button>
+          <button class="qr-cancel-home-btn" id="qr-cancel-home-btn" type="button">HỦY THANH TOÁN &amp; VỀ TRANG CHỦ</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 BÌNH STORE – Số 16, ngõ 2 Đình Quán. Hotline: 0336245664.</div>
+              <nav class="footer-language" aria-label="Language">
+          <span data-language-label>LANGUAGE</span>
+          <select data-language-select>
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+          </select>
+        </nav></div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/vouchers.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = window.bsCart.getItems();
+      if (!items || items.length === 0) {
+        alert('Giỏ hàng trống! Hãy chọn sản phẩm trước khi thanh toán.');
+        window.location.href = 'category.html';
+        return;
+      }
+
+      // Tự điền thông tin nếu đã đăng nhập
+      if (window.bsAuth && window.bsAuth.isLoggedIn()) {
+        const user = window.bsAuth.getCurrentUser();
+        if (user) {
+          document.getElementById('fullName').value = user.fullName || '';
+          document.getElementById('email').value = user.email || '';
+          document.getElementById('phone').value = user.phone || '';
+          document.getElementById('address').value = user.address || '';
+        }
+      }
+
+      // Render danh sách sản phẩm tóm tắt
+      const itemsList = document.getElementById('checkout-items-list');
+      itemsList.innerHTML = items.map(item => `
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="${item.image}" alt="${item.name}" style="width: 44px; height: 44px; object-fit: cover; border: 1px solid var(--hairline);">
+            <div>
+              <div style="font-weight: 600; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${item.name}</div>
+              <div class="caption-xs" style="color: var(--muted);">SL: ${item.quantity} × ${window.bsCart.formatVND(item.price)}</div>
+            </div>
+          </div>
+          <strong>${window.bsCart.formatVND(item.price * item.quantity)}</strong>
+        </div>
+      `).join('');
+
+      let appliedVoucher = null;
+      let appliedDiscountAmount = 0;
+
+      // Danh sách mã voucher từ Mini Game xếp hình và khuyến mãi
+      const VALID_VOUCHERS = window.BS_VOUCHERS;
+
+      const updateTotalsDisplay = () => {
+        const subtotal = window.bsCart.getTotal();
+        document.getElementById('checkout-subtotal').textContent = window.bsCart.formatVND(subtotal);
+
+        appliedDiscountAmount = 0;
+        if (appliedVoucher) {
+          if (appliedVoucher.type === 'percent') {
+            appliedDiscountAmount = Math.round(subtotal * (appliedVoucher.value / 100));
+          } else if (appliedVoucher.type === 'fixed') {
+            appliedDiscountAmount = Math.min(subtotal, appliedVoucher.value);
+          }
+          document.getElementById('voucher-discount-row').style.display = 'flex';
+          document.getElementById('checkout-discount-val').textContent = `-${window.bsCart.formatVND(appliedDiscountAmount)}`;
+        } else {
+          document.getElementById('voucher-discount-row').style.display = 'none';
+        }
+
+        const grandTotal = Math.max(0, subtotal - appliedDiscountAmount);
+        document.getElementById('checkout-grand-total').textContent = window.bsCart.formatVND(grandTotal);
+      };
+
+      updateTotalsDisplay();
+
+      // Nút áp dụng mã Voucher
+      document.getElementById('apply-voucher-btn').addEventListener('click', () => {
+        const inputVal = document.getElementById('voucher-code-input').value.trim().toUpperCase();
+        const msgEl = document.getElementById('voucher-msg');
+
+        if (!inputVal) {
+          msgEl.style.color = '#ff4d4f';
+          msgEl.textContent = 'Vui lòng nhập mã voucher!';
+          return;
+        }
+
+        if (Object.prototype.hasOwnProperty.call(VALID_VOUCHERS, inputVal)) {
+          appliedVoucher = { code: inputVal, ...VALID_VOUCHERS[inputVal] };
+          msgEl.style.color = 'var(--primary)';
+          const voucherLabel = document.documentElement.lang === 'en' ? appliedVoucher.labelEn : appliedVoucher.label;
+          msgEl.textContent = `✓ ${document.documentElement.lang === 'en' ? 'Applied' : 'Đã áp dụng'} ${inputVal} (${voucherLabel})`;
+          updateTotalsDisplay();
+        } else {
+          appliedVoucher = null;
+          msgEl.style.color = '#ff4d4f';
+          msgEl.textContent = '✕ Mã voucher không hợp lệ hoặc đã hết hạn';
+          updateTotalsDisplay();
+        }
+      });
+
+      const checkoutVoucher = new URLSearchParams(window.location.search).get('voucher');
+      if (checkoutVoucher) {
+        document.getElementById('voucher-code-input').value = checkoutVoucher;
+        document.getElementById('apply-voucher-btn').click();
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      // Xử lý Form Submit có Validate Chặt Chẽ
+      const form = document.getElementById('checkout-order-form');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (_pendingPaymentOrder) {
+          showQRModal(_pendingPaymentOrder, _pendingPaymentOrder.paymentMethod);
+          return;
+        }
+
+        // Xóa thông báo lỗi cũ
+        document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+
+        const fullName = document.getElementById('fullName').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const note = document.getElementById('note').value.trim();
+        const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+        let hasError = false;
+
+        if (fullName.length < 2) {
+          document.getElementById('error-fullName').textContent = 'Họ tên phải có ít nhất 2 ký tự';
+          hasError = true;
+        }
+
+        const phoneRegex = /^(0[3|5|7|8|9])+([0-9]{8})$/;
+        if (!phoneRegex.test(phone)) {
+          document.getElementById('error-phone').textContent = 'Số điện thoại phải gồm 10 chữ số (bắt đầu bằng 03, 05, 07, 08, 09)';
+          hasError = true;
+        }
+
+        const emailRegex = /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/;
+        if (!emailRegex.test(email)) {
+          document.getElementById('error-email').textContent = 'Email không hợp lệ';
+          hasError = true;
+        }
+
+        if (address.length < 5) {
+          document.getElementById('error-address').textContent = 'Địa chỉ cần chi tiết (tối thiểu 5 ký tự)';
+          hasError = true;
+        }
+
+        if (hasError) return;
+
+        const submitBtn = document.getElementById('submit-order-btn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'ĐANG XỬ LÝ ĐƠN HÀNG...';
+
+        try {
+          const orderPayload = {
+            items: items.map(i => ({
+              productId: i.productId,
+              name: i.name,
+              price: i.price,
+              quantity: i.quantity,
+              image: i.image,
+            })),
+            customerInfo: {
+              fullName,
+              phone,
+              email,
+              address,
+              note,
+            },
+            paymentMethod,
+            voucherCode: appliedVoucher ? appliedVoucher.code : '',
+            discountAmount: appliedDiscountAmount,
+          };
+
+          const res = await window.bsApi.createOrder(orderPayload);
+          if (res.success && res.order) {
+            if (paymentMethod === 'COD') {
+              window.bsCart.clearCart();
+              // COD: hiển thị thành công luôn
+              document.getElementById('checkout-form-container').style.display = 'none';
+              document.getElementById('checkout-success-view').style.display = 'block';
+              document.getElementById('success-order-code').textContent = res.order.orderCode;
+              window.scrollTo({ top: 100, behavior: 'smooth' });
+            } else {
+              _pendingPaymentOrder = res.order;
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'TIẾP TỤC THANH TOÁN';
+              // Bank / EWallet: hiện popup QR
+              showQRModal(res.order, paymentMethod);
+            }
+          }
+        } catch (err) {
+          alert('Lỗi tạo đơn hàng: ' + (err.message || 'Vui lòng kiểm tra lại kết nối'));
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'XÁC NHẬN ĐẶT HÀNG NGAY';
+        }
+      });
+    });
+
+    // ===== QR Modal Logic =====
+    const BANK_ACCOUNT = '414042006';
+    const BANK_NAME = 'MB Bank';
+    const ACCOUNT_HOLDER = 'MAI VAN BINH';
+
+    // VietQR URL builder
+    function vietQRUrl(amount, content) {
+      // Template: MB Bank bin = 970422
+      const bin = '970422';
+      return `https://img.vietqr.io/image/${bin}-${BANK_ACCOUNT}-qr_only.jpg?amount=${amount}&addInfo=${encodeURIComponent(content)}&accountName=${encodeURIComponent(ACCOUNT_HOLDER)}`;
+    }
+
+    // Placeholder QR for e-wallets (demo)
+    function ewalletQRUrl(wallet, amount, content) {
+      // Using a generic QR generator as placeholder demo
+      const text = `${wallet.toUpperCase()} | STK: ${BANK_ACCOUNT} | ${amount} VND | ND: ${content}`;
+      return `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(text)}`;
+    }
+
+    function formatCurrency(n) {
+      const locale = document.documentElement.lang === 'en' ? 'en-US' : 'vi-VN';
+      return n.toLocaleString(locale) + (locale === 'en-US' ? ' VND' : ' đ');
+    }
+
+    let _currentOrder = null;
+    let _pendingPaymentOrder = null;
+    let _activeWallet = 'momo';
+
+    function showQRModal(order, paymentMethod) {
+      _currentOrder = order;
+      const modal = document.getElementById('qr-payment-modal');
+      document.getElementById('qr-order-code').textContent = order.orderCode;
+      const totalAmount = order.totalAmount || order.grandTotal || 0;
+      document.getElementById('qr-total-amount').textContent = formatCurrency(totalAmount);
+
+      const transferContent = `BINHSTORE ${order.orderCode}`;
+      // Bank tab
+      document.getElementById('bank-transfer-content').textContent = transferContent;
+      document.getElementById('copy-transfer-content').setAttribute('data-copy', transferContent);
+      document.getElementById('bank-note-code').textContent = order.orderCode;
+      document.getElementById('bank-amount-cell').textContent = formatCurrency(totalAmount);
+      document.getElementById('bank-qr-img').src = 'images/payment-bank-qr.png';
+
+      // EWallet tab
+      document.getElementById('ewallet-note-code').textContent = order.orderCode;
+      _activeWallet = 'momo';
+      updateEwalletQR(totalAmount, transferContent);
+      document.querySelectorAll('.ewallet-card').forEach(c => c.classList.toggle('selected', c.dataset.wallet === 'momo'));
+
+      // Show the correct tab based on payment method
+      if (paymentMethod === 'EWallet') {
+        switchTab('ewallet');
+      } else {
+        switchTab('bank');
+      }
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateEwalletQR(amount, content) {
+      const names = { momo: 'MoMo', zalopay: 'ZaloPay', vnpay: 'VNPay' };
+      const qrImages = {
+        momo: 'images/payment-momo-qr.png',
+        zalopay: 'images/payment-zalopay-qr.png',
+      };
+      document.getElementById('ewallet-wallet-name').textContent = names[_activeWallet] || _activeWallet;
+      document.getElementById('ewallet-qr-img').src = qrImages[_activeWallet] || ewalletQRUrl(_activeWallet, amount, content);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.qr-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.qr-tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tab}`));
+    }
+
+    function closeQRModal() {
+      document.getElementById('qr-payment-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function cancelQRPayment() {
+      closeQRModal();
+      const note = document.getElementById('payment-cancel-note');
+      const orderCode = _pendingPaymentOrder ? _pendingPaymentOrder.orderCode : '';
+      note.textContent = document.documentElement.lang === 'en'
+        ? `Payment canceled. Products remain in your cart; order ${orderCode} is awaiting payment. You can continue payment below.`
+        : `Đã hủy bước thanh toán. Sản phẩm vẫn được giữ trong giỏ hàng; đơn ${orderCode} đang chờ thanh toán. Bạn có thể tiếp tục thanh toán bên dưới.`;
+      note.style.display = 'block';
+      document.getElementById('submit-order-btn').textContent = document.documentElement.lang === 'en'
+        ? 'CONTINUE TO PAYMENT'
+        : 'TIẾP TỤC THANH TOÁN';
+    }
+
+    function showOrderSuccess(order) {
+      document.getElementById('checkout-form-container').style.display = 'none';
+      document.getElementById('checkout-success-view').style.display = 'block';
+      document.getElementById('success-order-code').textContent = order.orderCode;
+      window.scrollTo({ top: 100, behavior: 'smooth' });
+    }
+
+    // Tab switching
+    document.querySelectorAll('.qr-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // EWallet card selection
+    document.querySelectorAll('.ewallet-card').forEach(card => {
+      card.addEventListener('click', () => {
+        _activeWallet = card.dataset.wallet;
+        document.querySelectorAll('.ewallet-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        if (_currentOrder) {
+          const amount = _currentOrder.totalAmount || _currentOrder.grandTotal || 0;
+          updateEwalletQR(amount, `BINHSTORE ${_currentOrder.orderCode}`);
+        }
+      });
+    });
+
+    // Copy buttons
+    document.addEventListener('click', e => {
+      if (e.target.classList.contains('copy-btn')) {
+        const text = e.target.getAttribute('data-copy');
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = e.target.textContent;
+          e.target.textContent = '✓ Đã sao chép';
+          setTimeout(() => e.target.textContent = orig, 1800);
+        });
+      }
+    });
+
+    // Close modal
+    document.getElementById('qr-modal-close-btn').addEventListener('click', cancelQRPayment);
+    document.getElementById('qr-payment-modal').addEventListener('click', e => {
+      if (e.target === document.getElementById('qr-payment-modal')) cancelQRPayment();
+    });
+    document.getElementById('qr-cancel-home-btn').addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+
+    // The order remains pending until the store verifies the transfer.
+    document.getElementById('qr-done-btn').addEventListener('click', () => {
+      closeQRModal();
+      if (_currentOrder) {
+        window.bsCart.clearCart();
+        _pendingPaymentOrder = null;
+        showOrderSuccess(_currentOrder);
+        const paymentNotice = document.getElementById('success-payment-note');
+        if (paymentNotice) paymentNotice.style.display = 'block';
+      }
+    });
+
+  </script>
+  <script src="js/language-switch.js"></script>
+</body>
+</html>

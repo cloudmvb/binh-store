@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" role="img" aria-labelledby="title desc">
+  <title id="title">Sơ đồ điều hướng khu vực khách hàng Bình Store</title>
+  <desc id="desc">Phác thảo trên nền trắng, tách luồng duyệt và đặt hàng khỏi luồng tài khoản khách hàng.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 z" fill="#6B8F78"/>
+    </marker>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#203528" flood-opacity="0.09"/>
+    </filter>
+    <style>
+      text { font-family: "Arial", "DejaVu Sans", sans-serif; fill: #20352A; }
+      .title { font-size: 34px; font-weight: 700; letter-spacing: .2px; }
+      .subtitle { font-size: 17px; fill: #68796E; }
+      .section { font-size: 17px; font-weight: 700; letter-spacing: 1px; fill: #53765C; }
+      .node-title { font-size: 20px; font-weight: 700; }
+      .node-sub { font-size: 15px; fill: #64756A; }
+      .note { font-size: 14px; fill: #68796E; }
+      .line { fill: none; stroke: #6B8F78; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .branch { fill: none; stroke: #91A99A; stroke-width: 2.5; stroke-dasharray: 8 7; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1050" fill="#FFFFFF"/>
+  <rect x="30" y="28" width="1540" height="994" rx="24" fill="#FFFFFF" stroke="#E5ECE7" stroke-width="2"/>
+
+  <text x="800" y="88" text-anchor="middle" class="title">SƠ ĐỒ ĐIỀU HƯỚNG KHU VỰC KHÁCH HÀNG</text>
+  <text x="800" y="121" text-anchor="middle" class="subtitle">Bình Store · Phác thảo luồng duyệt sản phẩm, đặt hàng và quản lý tài khoản</text>
+
+  <text x="105" y="184" class="section">LUỒNG DUYỆT VÀ ĐẶT HÀNG</text>
+
+  <!-- Connectors: drawn behind nodes and routed through clear gutters. -->
+  <path class="line" d="M800 260 V300"/>
+  <path class="line" d="M390 390 H585"/>
+  <path class="line" d="M800 480 V530"/>
+  <path class="line" d="M390 620 H585"/>
+  <path class="line" d="M800 710 V760"/>
+  <path class="branch" d="M800 260 V280 H1320 V300"/>
+  <path class="line" d="M1320 480 V530"/>
+  <path class="line" d="M1320 710 V760"/>
+
+  <!-- Main entry -->
+  <g filter="url(#shadow)">
+    <rect x="600" y="160" width="400" height="100" rx="18" fill="#55B165"/>
+    <text x="800" y="202" text-anchor="middle" class="node-title" fill="#FFFFFF">Trang chủ</text>
+    <text x="800" y="232" text-anchor="middle" font-size="15" fill="#F1FFF3">Điểm bắt đầu của khách truy cập</text>
+  </g>
+
+  <!-- Browse flow -->
+  <g filter="url(#shadow)">
+    <rect x="100" y="300" width="580" height="180" rx="18" fill="#FFFFFF" stroke="#55B165" stroke-width="3"/>
+    <rect x="100" y="300" width="12" height="180" rx="6" fill="#55B165"/>
+    <text x="390" y="354" text-anchor="middle" class="node-title">Danh mục / tìm kiếm</text>
+    <text x="390" y="390" text-anchor="middle" class="node-sub">Duyệt danh mục hoặc nhập từ khóa</text>
+    <text x="390" y="419" text-anchor="middle" class="node-sub">Xem danh sách sản phẩm phù hợp</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="700" y="300" width="580" height="180" rx="18" fill="#FFFFFF" stroke="#55B165" stroke-width="3"/>
+    <rect x="700" y="300" width="12" height="180" rx="6" fill="#55B165"/>
+    <text x="990" y="354" text-anchor="middle" class="node-title">Chi tiết sản phẩm</text>
+    <text x="990" y="390" text-anchor="middle" class="node-sub">Xem hình ảnh, mô tả và giá</text>
+    <text x="990" y="419" text-anchor="middle" class="node-sub">Chọn số lượng nếu chức năng hỗ trợ</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="100" y="530" width="580" height="180" rx="18" fill="#FFFFFF" stroke="#55B165" stroke-width="3"/>
+    <rect x="100" y="530" width="12" height="180" rx="6" fill="#55B165"/>
+    <text x="390" y="584" text-anchor="middle" class="node-title">Giỏ hàng</text>
+    <text x="390" y="620" text-anchor="middle" class="node-sub">Xem các sản phẩm đã chọn</text>
+    <text x="390" y="649" text-anchor="middle" class="node-sub">Điều chỉnh số lượng trước khi đặt</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="700" y="530" width="580" height="180" rx="18" fill="#FFFFFF" stroke="#F1973D" stroke-width="3"/>
+    <rect x="700" y="530" width="12" height="180" rx="6" fill="#F1973D"/>
+    <text x="990" y="584" text-anchor="middle" class="node-title">Thanh toán / gửi yêu cầu</text>
+    <text x="990" y="620" text-anchor="middle" class="node-sub">Nhập thông tin nhận hàng</text>
+    <text x="990" y="649" text-anchor="middle" class="node-sub">Kiểm tra lại đơn trước khi gửi</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="700" y="760" width="580" height="130" rx="18" fill="#FFF6ED" stroke="#F1973D" stroke-width="3"/>
+    <text x="990" y="811" text-anchor="middle" class="node-title">Kết quả đặt hàng</text>
+    <text x="990" y="848" text-anchor="middle" class="node-sub">Hiển thị xác nhận hoặc thông báo lỗi</text>
+  </g>
+
+  <!-- Account flow -->
+  <g filter="url(#shadow)">
+    <rect x="1320" y="300" width="220" height="180" rx="18" fill="#FFFFFF" stroke="#F1973D" stroke-width="3"/>
+    <rect x="1320" y="300" width="12" height="180" rx="6" fill="#F1973D"/>
+    <text x="1430" y="355" text-anchor="middle" class="node-title" font-size="18">Đăng nhập</text>
+    <text x="1430" y="385" text-anchor="middle" class="node-title" font-size="18">/ đăng ký</text>
+    <text x="1430" y="424" text-anchor="middle" class="node-sub">Tạo hoặc truy cập</text>
+    <text x="1430" y="449" text-anchor="middle" class="node-sub">tài khoản</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1320" y="530" width="220" height="180" rx="18" fill="#FFFFFF" stroke="#55B165" stroke-width="3"/>
+    <rect x="1320" y="530" width="12" height="180" rx="6" fill="#55B165"/>
+    <text x="1430" y="591" text-anchor="middle" class="node-title" font-size="18">Tài khoản</text>
+    <text x="1430" y="621" text-anchor="middle" class="node-title" font-size="18">khách hàng</text>
+    <text x="1430" y="660" text-anchor="middle" class="node-sub">Hồ sơ và thông tin</text>
+    <text x="1430" y="685" text-anchor="middle" class="node-sub">tài khoản</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1320" y="760" width="220" height="130" rx="18" fill="#FFFFFF" stroke="#55B165" stroke-width="3"/>
+    <text x="1430" y="811" text-anchor="middle" class="node-title" font-size="18">Đơn hàng</text>
+    <text x="1430" y="841" text-anchor="middle" class="node-title" font-size="18">của tôi</text>
+    <text x="1430" y="869" text-anchor="middle" class="node-sub">Nếu có trong phiên bản</text>
+  </g>
+
+  <rect x="80" y="930" width="1440" height="58" rx="14" fill="#F4F8F5" stroke="#E1EBE3"/>
+  <text x="105" y="955" class="note">Lưu ý: Đây là sơ đồ điều hướng/phác thảo, không phải ảnh chụp màn hình.</text>
+  <text x="105" y="978" class="note">Đối chiếu các trang và liên kết trong mã nguồn trước khi đưa vào báo cáo như luồng đã triển khai.</text>
+</svg>

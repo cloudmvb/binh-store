@@ -1,0 +1,128 @@
+/**
+ * DESIGN SYSTEM GRIMMS - BÌNH STORE
+ * TOKENS NGUYÊN BẢN - TUÂN THỦ 100% QUY CHUẨN THƯƠNG HIỆU
+ */
+
+:root {
+  /* ==========================================================================
+     1. BẢNG MÀU CHÍNH XÁC (PALETTE) - KHÔNG DÙNG MÀU NGOÀI DANH MỤC
+     ========================================================================== */
+  --primary: #55B165;      /* Xanh lá thương hiệu – nút CTA chính */
+  --accent: #F1973D;       /* Cam – band hero, nút phụ */
+  --accent-1: #8BB9C8;     /* Xanh teal nhạt – nền trang trí */
+  --accent-2: #004899;     /* Navy – trang trí, hình ảnh */
+  --accent-3: #F6A429;     /* Vàng golden – nút thanh toán thay thế */
+  --canvas: #FFFFFF;       /* Nền trang mặc định */
+  --surface-alt: #F7F5EA;  /* Nền band xen kẽ, footer */
+  --ink: #000000;          /* Tiêu đề chính */
+  --body: #1A1A1A;         /* Nội dung body */
+  --muted: #242422;        /* Caption, text phụ */
+  --faint: #303030;        /* Text bậc 3, placeholder */
+  --hairline: #DEDEDE;     /* Viền 1px, divider */
+  --neutral-1: #A7A7A7;    /* Neutral trung tính */
+
+  /* ==========================================================================
+     2. TYPOGRAPHY - FONT RUBIK DUY NHẤT
+     ========================================================================== */
+  --font-family-base: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Display & Heading: Luôn text-transform: uppercase và letter-spacing âm */
+  --font-display-xl-size: 64px;
+  --font-display-xl-weight: 700;
+  --font-display-xl-lh: 1.05;
+  --font-display-xl-ls: -0.9px;
+
+  --font-display-lg-size: 56px;
+  --font-display-lg-weight: 700;
+  --font-display-lg-lh: 1.1;
+  --font-display-lg-ls: -0.8px;
+
+  --font-display-md-size: 48px;
+  --font-display-md-weight: 700;
+  --font-display-md-lh: 1.15;
+  --font-display-md-ls: -0.6px;
+
+  --font-heading-lg-size: 36px;
+  --font-heading-lg-weight: 600;
+  --font-heading-lg-lh: 1.2;
+  --font-heading-lg-ls: -0.5px;
+
+  --font-heading-sm-size: 30px;
+  --font-heading-sm-weight: 600;
+  --font-heading-sm-lh: 1.25;
+  --font-heading-sm-ls: -0.4px;
+
+  --font-heading-xs-size: 22px;
+  --font-heading-xs-weight: 600;
+  --font-heading-xs-lh: 1.3;
+  --font-heading-xs-ls: -0.3px;
+
+  /* Body Copy: Tuyệt đối không uppercase */
+  --font-body-lg-size: 16px;
+  --font-body-lg-lh: 1.73;
+
+  --font-body-md-size: 15px;
+  --font-body-md-lh: 1.71;
+
+  --font-body-sm-size: 14px;
+  --font-body-sm-lh: 1.6;
+
+  /* Button & Control */
+  --font-button-size: 14px;
+  --font-button-weight: 600;
+  --font-button-ls: 2px;
+
+  /* Caption */
+  --font-caption-size: 12px;
+  --font-caption-ls: 0.45px;
+  --font-caption-lh: 1.5;
+
+  /* ==========================================================================
+     3. BO GÓC (BORDER-RADIUS) - CẠNH SẮC 0PX VS PILL 9999PX
+     ========================================================================== */
+  --radius-sharp: 0px;               /* Card / Container / Section CẠNH SẮC TUYỆT ĐỐI */
+  --radius-input: 6px;               /* Input & Form controls */
+  --radius-pill: 9999px;             /* Nút & Badges hình viên thuốc */
+  --radius-seg-left: 30px 0 0 30px;  /* Segmented control nửa trái */
+  --radius-seg-right: 0 30px 30px 0; /* Segmented control nửa phải */
+
+  /* ==========================================================================
+     4. KÍCH THƯỚC ĐIỀU KHIỂN & GIAO DIỆN
+     ========================================================================== */
+  --button-height: 52px;             /* Chiều cao chuẩn mọi nút bấm */
+  --button-padding-x: 35px;          /* Padding ngang chuẩn */
+  --touch-target-min: 44px;          /* Vùng chạm tối thiểu */
+  --icon-badge-size: 55px;           /* Kích thước badge icon nổi bật 55x55px */
+
+  /* ==========================================================================
+     5. SPACING SCALE - BÁM ĐÚNG THANG ĐO
+     ========================================================================== */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;                  /* Section padding */
+  --space-48: 48px;                  /* Band padding */
+
+  /* ==========================================================================
+     6. VIỀN (BORDER) VÀ CHUYỂN ĐỘNG (TRANSITION)
+     ========================================================================== */
+  --border-hairline: 1px solid var(--hairline);
+  --border-primary: 1px solid var(--primary);
+  --transition-fast: 250ms ease-out;
+  --transition-base: 300ms ease-out;
+  --transition-smooth: 350ms ease-out;
+
+  /* ==========================================================================
+     7. CONTAINER WIDTHS THEO BREAKPOINTS
+     ========================================================================== */
+  --container-375: 327px;
+  --container-768: 688px;
+  --container-1024: 944px;
+  --container-1280: 1200px;
+  --container-1440: 1360px;
+}

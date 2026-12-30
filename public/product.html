@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Sản Phẩm | Bình Store</title>
+  <link rel="icon" type="image/png" href="images/fav-icon.png">
+  <meta name="description" content="Chi tiết sản phẩm đồ chơi mô hình lắp ráp chính hãng tại Bình Store - Số 16 ngõ 2 Đình Quán.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/search-overlay.css">
+</head>
+<body>
+
+
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <img src="images/logo.png" alt="Bình Store Logo" class="site-logo-img">
+          <span class="logo-text">BÌNH STORE</span>
+        </a>
+
+        <!-- Menu Dieu Huong voi Mega Dropdown -->
+        <nav class="nav-menu" aria-label="Thanh dieu huong">
+          <a href="index.html" class="nav-link">Trang chủ</a>
+
+          <!-- Dropdown: Đồ chơi lắp ráp -->
+          <div class="has-dropdown">
+            <a href="category.html" class="nav-link" aria-haspopup="true">
+              Đồ chơi lắp ráp <span class="dropdown-chevron" aria-hidden="true"></span>
+            </a>
+            <div class="nav-dropdown-menu">
+              <div class="dropdown-grid">
+                <div>
+                  <div class="dropdown-col-title">Hiện có</div>
+                  <a href="category.html" class="dropdown-item dropdown-item--featured">Tất cả sản phẩm</a>
+                  <a href="category.html?category=lap-rap-co-ban" class="dropdown-item">Lắp ráp cơ bản</a>
+                </div>
+                <div>
+                  <div class="dropdown-col-title">Theo độ tuổi</div>
+                  <a href="category.html?category=lap-rap-co-ban" class="dropdown-item">Trẻ em 3-6 tuổi</a>
+                  <a href="category.html?category=mo-hinh-ky-thuat" class="dropdown-item">Trẻ em 7-12 tuổi</a>
+                  <a href="category.html?category=mo-hinh-suu-tam" class="dropdown-item">Người lớn &amp; Sưu tầm</a>
+                </div>
+                <div>
+                  <div class="dropdown-col-title">Phân loại</div>
+                  <a href="category.html?category=mo-hinh-kien-truc" class="dropdown-item">Mô hình kiến trúc</a>
+                  <a href="category.html?category=robot-stem" class="dropdown-item">Robot &amp; STEM</a>
+                  <a href="category.html?category=mo-hinh-suu-tam" class="dropdown-item">Mô hình sưu tầm</a>
+                </div>
+                <div>
+                  <div class="dropdown-col-title">Nổi bật</div>
+                  <a href="category.html?category=mo-hinh-ky-thuat" class="dropdown-item">Mô hình kỹ thuật</a>
+                  <a href="category.html" class="dropdown-item">Sản phẩm mới</a>
+                  <a href="category.html?sort=bestseller" class="dropdown-item">Bán chạy nhất</a>
+                </div>
+              </div>
+              <div class="dropdown-footer">
+                <a href="category.html" class="dropdown-footer-link">Xem tất cả sản phẩm &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dropdown: Mô hình -->
+          <div class="has-dropdown">
+            <a href="category.html?category=mo-hinh-ky-thuat" class="nav-link" aria-haspopup="true">
+              Mô hình <span class="dropdown-chevron" aria-hidden="true"></span>
+            </a>
+            <div class="nav-dropdown-menu dropdown-sm">
+              <div class="dropdown-col-title">Phân loại mô hình</div>
+              <a href="category.html?category=mo-hinh-ky-thuat" class="dropdown-item">Mô hình kỹ thuật cơ khí</a>
+              <a href="category.html?category=mo-hinh-kien-truc" class="dropdown-item">Kỳ quan kiến trúc</a>
+              <a href="category.html?category=mo-hinh-suu-tam" class="dropdown-item">Mô hình sưu tầm giới hạn</a>
+              <div class="dropdown-footer">
+                <a href="category.html?category=mo-hinh-ky-thuat" class="dropdown-footer-link">Xem tất cả &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <a href="category.html?category=phu-kien-lap-rap" class="nav-link">Phụ kiện</a>
+          <a href="about.html" class="nav-link">Về chúng tôi</a>
+          <a href="contact.html" class="nav-link">Liên hệ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="search-toggle-btn" class="action-btn" aria-label="Tìm kiếm">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+          <div id="header-auth-action">
+            <a href="login.html" class="action-btn" aria-label="Tài khoản">
+              <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </a>
+          </div>
+          <a href="cart.html" class="action-btn" aria-label="Giỏ hàng">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span id="header-cart-badge" class="cart-badge" style="display: none;">0</span>
+          </a>
+          <button id="hamburger-toggle" class="hamburger-btn" aria-label="Menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: var(--space-40) 0;">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" id="product-breadcrumb">
+        <a href="index.html">Trang chủ</a> / <span>Chi tiết sản phẩm</span>
+      </nav>
+
+      <!-- Layout 2 Cột: Trái Ảnh, Phải Thông Tin -->
+      <div class="product-detail-layout">
+        <!-- CỘT TRÁI: Ảnh chính lớn cạnh sắc + dải 5 thumbnail + zoom 1.03 -->
+        <div class="product-gallery">
+          <div class="product-main-image-wrap">
+            <img id="main-product-img" src="images/placeholder.png" alt="Sản phẩm Bình Store" class="product-main-image">
+          </div>
+          <!-- Dải 5 Thumbnail -->
+          <div class="product-thumbnails" id="product-thumbnails-container">
+            <!-- 5 thumbnail inject qua JS -->
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI: Thông tin sản phẩm -->
+        <div class="product-info">
+          <span class="product-sku" id="product-sku">MÃ SKU: Đang tải...</span>
+          <h1 class="heading-lg" id="product-title" style="margin-bottom: var(--space-12); line-height: 1.3;">TÊN SẢN PHẨM</h1>
+          
+          <div class="product-price-large" id="product-price">0 đ</div>
+          <div class="vat-notice">Đã bao gồm VAT. Phí vận chuyển tính khi thanh toán</div>
+
+          <!-- Trạng thái kho -->
+          <div class="stock-status" id="product-stock-status">Còn hàng</div>
+
+          <!-- Bullet đặc điểm 3-5 gạch đầu dòng -->
+          <ul class="product-bullets" id="product-bullets-list">
+            <li>Chất liệu an toàn tiêu chuẩn quốc tế</li>
+            <li>Các khớp nối cơ học tinh xảo, chắc chắn</li>
+            <li>Kèm tài liệu hướng dẫn lắp ráp 3D trực quan</li>
+          </ul>
+
+          <!-- Bộ chọn số lượng & Nút Mua -->
+          <div class="product-actions-row">
+            <div class="quantity-control">
+              <button class="quantity-control__btn" id="qty-minus-btn" aria-label="Giảm số lượng" title="Giảm số lượng">−</button>
+              <input type="number" id="product-qty-input" class="quantity-control__input" value="1" min="1" max="99" aria-label="Số lượng sản phẩm" title="Số lượng">
+              <button class="quantity-control__btn" id="qty-plus-btn" aria-label="Tăng số lượng" title="Tăng số lượng">+</button>
+            </div>
+
+            <button id="btn-add-to-cart" class="btn btn-primary">
+              THÊM VÀO GIỎ
+            </button>
+
+            <button id="btn-buy-now" class="btn btn-accent">
+              MUA NGAY
+            </button>
+          </div>
+
+          <!-- Cam kết dịch vụ bổ sung -->
+          <div style="font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px;">
+            <div>✔ Miễn phí giao hàng cho đơn từ 500.000 đ</div>
+            <div>✔ Hỗ trợ bổ sung mảnh ghép bị mất trọn đời</div>
+            <div>✔ Tư vấn kỹ thuật lắp ráp 24/7 qua Hotline: <a href="tel:0336245664" style="color: var(--ink); font-weight: 700;">0336245664</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================================================
+           TAB THÔNG TIN DƯỚI CÙNG (Segmented Underline)
+           MÔ TẢ · THÔNG SỐ KỸ THUẬT · HƯỚNG DẪN & AN TOÀN · ĐÁNH GIÁ SẢN PHẨM
+           ========================================================================== -->
+      <div style="margin-top: var(--space-48);">
+        <div class="tabs-underline">
+          <button class="tabs-underline__btn active" data-tab="desc">MÔ TẢ SẢN PHẨM</button>
+          <button class="tabs-underline__btn" data-tab="specs">THÔNG SỐ KỸ THUẬT</button>
+          <button class="tabs-underline__btn" data-tab="guide">HƯỚNG DẪN & AN TOÀN</button>
+          <button class="tabs-underline__btn" data-tab="reviews">ĐÁNH GIÁ TỪ NGƯỜI MUA</button>
+        </div>
+
+        <div style="padding: var(--space-32) 0; border-bottom: var(--border-hairline);">
+          <!-- Panel 1: Mô tả -->
+          <div id="tab-content-desc" class="tab-panel">
+            <p>Đang tải mô tả chi tiết...</p>
+          </div>
+
+          <!-- Panel 2: Thông số -->
+          <div id="tab-content-specs" class="tab-panel" style="display: none;">
+            <p>Đang tải thông số kỹ thuật...</p>
+          </div>
+
+          <!-- Panel 3: Hướng dẫn -->
+          <div id="tab-content-guide" class="tab-panel" style="display: none;">
+            <div style="display: flex; flex-direction: column; gap: var(--space-12);">
+              <h3 class="heading-xs">HƯỚNG DẪN SỬ DỤNG VÀ LẮP RÁP AN TOÀN</h3>
+              <p>1. <strong>Phân loại mảnh ghép:</strong> Mở từng túi đánh số theo thứ tự cuốn cẩm nang hướng dẫn.</p>
+              <p>2. <strong>Không gian thao tác:</strong> Nên lắp ghép trên mặt bàn phẳng, sạch sẽ và đủ ánh sáng để tránh thất lạc chi tiết nhỏ.</p>
+              <p>3. <strong>Cảnh báo an toàn:</strong> Sản phẩm có chứa các chi tiết nhỏ, không phù hợp cho trẻ em dưới 3 tuổi nếu không có người lớn giám sát.</p>
+              <p>4. <strong>Bảo quản:</strong> Tránh để gần nguồn nhiệt cao trên 70°C hoặc ánh nắng trực tiếp lâu ngày.</p>
+            </div>
+          </div>
+
+          <!-- Panel 4: Đánh giá -->
+          <div id="tab-content-reviews" class="tab-panel" style="display: none;">
+            <div id="review-action-area" style="margin-bottom: var(--space-32);">
+              <!-- Render động form đánh giá hoặc thông báo yêu cầu đăng nhập/đã mua hàng -->
+            </div>
+
+            <div id="reviews-list-container" style="margin-bottom: var(--space-32);">
+              <!-- Render đánh giá -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================================================
+           BẮT BUỘC — KHU VỰC "CÓ THỂ BẠN CŨNG THÍCH" (5 SẢN PHẨM ĐỀ XUẤT)
+           - Hiển thị ĐÚNG 5 CARD TRÊN 1 HÀNG (responsive: 5 -> 3 -> 2 cột)
+           - Carousel kéo được bằng chuột (drag-to-scroll)
+           - Quick add to cart khi hover
+           ========================================================================== -->
+      <section class="recommended-section">
+        <div class="band-header text-left" style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--space-24);">
+          <div>
+            <h2 class="heading-sm">CÓ THỂ BẠN CŨNG THÍCH</h2>
+            <p class="caption-xs" style="color: var(--muted); margin: 0;">5 gợi ý mô hình cùng danh mục tương đồng dành riêng cho bạn</p>
+          </div>
+          <span class="caption-xs" style="color: var(--muted); font-weight: 600;">◄ KÉO CHUỘT XEM THÊM ►</span>
+        </div>
+
+        <!-- Carousel Kéo Chuột Chứa Đúng 5 Card -->
+        <div class="carousel-drag-container" id="recommendations-carousel">
+          <div class="carousel-track" id="recommendations-track">
+            <!-- 5 sản phẩm đề xuất render động từ API -->
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo" style="margin-bottom: var(--space-16);">
+            <img src="images/logo.png" alt="Bình Store Logo" class="site-logo-img">
+            <span class="logo-text">BÌNH STORE</span>
+          </a>
+          <p>Thế giới đồ chơi mô hình lắp ráp sáng tạo, định hình tư duy logic và khơi nguồn đam mê kỹ thuật.</p>
+          <p style="font-weight: 700; color: var(--primary);">SLOGAN: "LẮP GHÉP TRÍ TƯỞNG TƯỢNG"</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col__title">ĐỊA CHỈ LIÊN HỆ</h4>
+          <p>Số 16, ngõ 2 Đình Quán, Phường Phúc Diễn, Quận Bắc Từ Liêm, TP. Hà Nội</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col__title">KẾT NỐI VỚI CHÚNG TÔI</h4>
+          <p>Hotline: <a href="tel:0336245664" style="color: var(--primary); font-weight: 700;">0336245664</a></p>
+          <p>Email: <a href="mailto:maibinh14042006@gmail.com">maibinh14042006@gmail.com</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col__title">ĐĂNG KÝ NHẬN TIN</h4>
+          <form id="footer-newsletter" class="footer-newsletter-form">
+            <input type="email" class="form-input" placeholder="Nhập email của bạn..." required>
+            <button type="submit" class="btn btn-primary" style="height: 48px; padding: 0 20px;">GỬI</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 BÌNH STORE – Số 16, ngõ 2 Đình Quán. Hotline: 0336245664.</div>
+        <nav class="footer-language" aria-label="Ngôn ngữ">
+          <span data-language-label>NGÔN NGỮ</span>
+          <select data-language-select>
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+          </select>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/drag.js"></script>
+  <script src="js/product.js"></script>
+
+  <!-- Search Overlay -->
+  <script src="js/search-data.js"></script>
+  <script src="js/search-overlay.js"></script>
+  <script src="js/language-switch.js"></script>
+</body>
+</html>
